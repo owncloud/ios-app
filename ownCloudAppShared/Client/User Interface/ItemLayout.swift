@@ -48,7 +48,34 @@ public enum ItemLayout: CaseIterable {
 			case .list:
 				return .list(appearance: .plain, contentInsets: NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
 
-			case .grid, .gridLowDetail, .gridNoDetail:
+			case .gridNoDetail:
+				// Edge-to-edge square tiles separated by thin gaps (like Photos)
+				return .custom(generator: { _, layoutEnvironment in
+					let spacing: CGFloat = 2
+					let minimumTileWidth: CGFloat = 110
+					let availableWidth = layoutEnvironment.container.effectiveContentSize.width
+					let columns = max(3, Int(floor((availableWidth + spacing) / (minimumTileWidth + spacing))))
+					let tileWidth = (availableWidth - (spacing * CGFloat(columns - 1))) / CGFloat(columns)
+
+					let item = NSCollectionLayoutItem(layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalHeight(1.0), heightDimension: .fractionalHeight(1.0)))
+					let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .absolute(tileWidth))
+
+					let group: NSCollectionLayoutGroup
+					if #available(iOS 16, *) {
+						group = NSCollectionLayoutGroup.horizontal(layoutSize: groupSize, repeatingSubitem: item, count: columns)
+					} else {
+						group = NSCollectionLayoutGroup.horizontal(layoutSize: groupSize, subitem: item, count: columns)
+					}
+					group.interItemSpacing = .fixed(spacing)
+
+					let section = NSCollectionLayoutSection(group: group)
+					section.interGroupSpacing = spacing
+					section.contentInsets = .zero
+
+					return section
+				})
+
+			case .grid, .gridLowDetail:
 				let titleAndDetailsHeight = UniversalItemListCell.titleAndDetailsHeight(withTitle: (self != .gridNoDetail), withPrimarySegment: (self == .grid), withSecondarySegment: (self == .grid))
 
 				return .fillingGrid(minimumWidth: 130, maximumWidth: 160, computeHeight: { width in

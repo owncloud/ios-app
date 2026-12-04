@@ -138,7 +138,10 @@ open class UniversalItemListCell: ThemeableCollectionViewListCell {
 	}()
 
 	static public let defaultIconSize : CGSize = CGSize(width: 40, height: 40)
-	public let thumbnailSize : CGSize = CGSize(width: 60, height: 60) // when changing size, also update .iconView.fallbackSize
+	public var thumbnailSize : CGSize { // when changing size, also update .iconView.fallbackSize
+		// Image grid tiles are much larger than list icons and need higher resolution thumbnails
+		return (cellStyle == .gridCellNoDetail) ? CGSize(width: 256, height: 256) : CGSize(width: 60, height: 60)
+	}
 	open var iconView: ResourceViewHost = ResourceViewHost(fallbackSize: CGSize(width: 60, height: 60)) // when changing size, also update .thumbnailSize
 
 	open weak var clientContext: ClientContext?
@@ -215,11 +218,20 @@ open class UniversalItemListCell: ThemeableCollectionViewListCell {
 
 			detailSegmentPrimaryView.setContentHuggingPriority(.required, for: .vertical)
 
+			// Image grid: thumbnail fills the whole tile, cropped to fill (like Photos)
+			let fillsTile = (cellStyle == .gridCellNoDetail)
+			let iconHorizontalMargin: CGFloat = fillsTile ? 0 : horizontalMargin
+			let iconTopMargin: CGFloat = fillsTile ? 0 : verticalMargin
+			let iconBottomMargin: CGFloat = fillsTile ? 0 : titleAndDetailsHeight
+
+			iconView.viewProviderContext = fillsTile ? OCViewProviderContext(attributes: [.contentMode : UIView.ContentMode.scaleAspectFill.rawValue]) : nil
+			iconView.clipsToBounds = fillsTile
+
 			constraints = [
-				iconView.leadingAnchor.constraint(equalTo: self.contentView.leadingAnchor, constant: horizontalMargin),
-				iconView.trailingAnchor.constraint(equalTo: self.contentView.trailingAnchor, constant: -horizontalMargin),
-				iconView.topAnchor.constraint(equalTo: self.contentView.topAnchor, constant: verticalMargin),
-				iconView.bottomAnchor.constraint(equalTo: self.contentView.bottomAnchor, constant: -titleAndDetailsHeight),
+				iconView.leadingAnchor.constraint(equalTo: self.contentView.leadingAnchor, constant: iconHorizontalMargin),
+				iconView.trailingAnchor.constraint(equalTo: self.contentView.trailingAnchor, constant: -iconHorizontalMargin),
+				iconView.topAnchor.constraint(equalTo: self.contentView.topAnchor, constant: iconTopMargin),
+				iconView.bottomAnchor.constraint(equalTo: self.contentView.bottomAnchor, constant: -iconBottomMargin),
 
 				separatorLayoutGuide.leadingAnchor.constraint(equalTo: self.contentView.trailingAnchor)
 			]
@@ -284,6 +296,9 @@ open class UniversalItemListCell: ThemeableCollectionViewListCell {
 				}
 			}
 		} else {
+			iconView.viewProviderContext = nil
+			iconView.clipsToBounds = false
+
 			if titleLabel.superview == nil {
 				contentView.addSubview(titleLabel)
 			}
