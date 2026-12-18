@@ -1,0 +1,49 @@
+version = 1
+SPDX-PackageName = "ownCloud iOS App"
+SPDX-PackageSupplier = "ownCloud GmbH <devops@owncloud.com>"
+SPDX-PackageDownloadLocation = "https://github.com/owncloud/ios-app"
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2018-2026 ownCloud GmbH - A Kiteworks Company and ownCloud contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+# Many of the tvg-icons were generated based on Font Awesome icons distributed through ocis/web
+# Check the code of the TVG files: those based on Font Awesome icons typically still contain a reference to fontaweseom.com in their code.
+path = "img/tvg-icons/**"
+precedence = "override"
+SPDX-FileCopyrightText = "@fontawesome / Fonticons, Inc."
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+# included as a git submodule
+path = "ios-sdk/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2018-2026 ownCloud GmbH - A Kiteworks Company and ownCloud contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+# included as a Swift package, so represented here just by its license
+path = "ownCloudAppShared/Down.LICENSE"
+precedence = "override"
+SPDX-FileCopyrightText = "2016 Rob Phillips"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+# included as a Swift package, so represented here just by its license
+path = "ownCloud/Resources/PLCrashReporter.LICENSE"
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "Microsoft Corporation",
+    "2008 - 2014 Plausible Labs Cooperative, Inc.",
+    "2008 Dave Benson",
+]
+SPDX-License-Identifier = "MIT AND Apache-2.0"
+
+[[annotations]]
+# included as a Swift package, so represented here just by its license
+path = "ownCloudAppShared/PocketSVG.LICENSE"
+precedence = "override"
+SPDX-FileCopyrightText = "Ponderwell, Ariel Elkin, Fjölnir Ásgeirsson, and Contributors"
+SPDX-License-Identifier = "MIT"
