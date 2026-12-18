@@ -1,0 +1,66 @@
+ownCloud iOS App
+Copyright 2026 ownCloud GmbH
+
+Both the source and binary distributions of this software contain
+some third party software. All the third party software included
+or linked is redistributed under the terms and conditions of their
+original licenses.
+
+The third party software included and used by this project is:
+
+ *      ownCloud iOS SDK
+        Copyright (c) 2018-2026 ownCloud GmbH. (http://www.owncloud.org/)
+        Licensed under Apache-2.0 license.
+        Placed at ios-sdk
+        Original license document included at "ios-sdk/LICENSE".
+        See https://github.com/owncloud/ios-sdk
+
+ *      Down
+        Copyright (c) 2016 Rob Phillips.
+        Licensed under MIT License. Components used by "Down" under indivdiual licenses.
+        Placed as Swift package
+        Original license document included at "ownCloudAppShared/Down.LICENSE".
+        See https://github.com/johnxnguyen/Down
+
+ *      ISRunLoopThread
+        Copyright (c) 2014 Felix Schwarz.
+        Licensed under MIT License.
+        Placed at ios-sdk/ownCloudSDK/External/ISRunLoopThread
+        Original license document included at "ios-sdk/ownCloudSDK/External/ISRunLoopThread/ISRunLoopThread.LICENSE".
+        See https://gist.github.com/felix-schwarz/9fa9055b6ade900f1f21
+
+ *      OpenSSL 3
+        Copyright (c) 2024 OpenSSL.
+        Licensed under Apache-2.0 license.
+        Placed as Swift package
+        Original license document included at "ios-sdk/ownCloudUI/Certificate Metadata/OpenSSL license/OpenSSL.LICENSE".
+        See https://github.com/openssl/openssl
+
+ *      PLCrashReporter
+        Copyright (c) Microsoft Corporation.
+        Copyright (c) 2008 - 2014 Plausible Labs Cooperative, Inc.
+        Licensed under MIT, Apache License 2.0 (see license file)
+        Placed as Swift package
+        Original license document included at "ownCloud/Resources/PLCrashReporter.LICENSE".
+        See https://github.com/microsoft/plcrashreporter
+
+ *      PocketSVG
+        Copyright (c) Ponderwell, Ariel Elkin, Fjölnir Ásgeirsson, and Contributors
+        Licensed under MIT License.
+        Placed as Swift package
+        Original license document included at "ownCloudAppShared/PocketSVG.LICENSE".
+        See https://github.com/pocketsvg/PocketSVG
+
+ *      SHA3IUF
+        Copyright (c) brainhub
+        Licensed under MIT License.
+        Placed at ios-sdk/ownCloudSDK/External/SHA3IUF/Sources/SHA3IUF
+        Original license document included at "ios-sdk/ownCloudSDK/File Handling/Checksums/SHA3/SHA3IUF.LICENSE".
+        See https://github.com/brainhub/SHA3IUF/blob/master/LICENSE
+
+ *      Font Awesome Icons
+        Copyright (c) Fonticons, Inc.
+        Licensed under CC BY 4.0 License.
+        Placed at https://github.com/owncloud/ios-app/tree/master/img/tvg-icons in TVG format.
+        Original license document included at "ownCloudAppShared/FontAwesome.LICENSE".
+        See https://github.com/fortawesome/font-awesome
