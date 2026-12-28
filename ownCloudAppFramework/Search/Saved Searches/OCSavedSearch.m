@@ -53,7 +53,7 @@
 	return (_name != nil);
 }
 
-#pragma mark - Data item & Data item versioning
+// MARK: - Data item & Data item versioning
 - (OCDataItemType)dataItemType
 {
 	return (OCDataItemTypeSavedSearch);
@@ -69,7 +69,7 @@
 	return ([NSString stringWithFormat:@"%lu%@%@", self.hash, self.name, self.uuid]);
 }
 
-#pragma mark - Comparison
+// MARK: - Comparison
 - (NSUInteger)hash
 {
 	return (_uuid.hash ^ _scope.hash ^ _location.hash ^ _name.hash ^ _searchTerm.hash ^ _userInfo.hash ^ (_isTemplate ? 0xFEA43 : 0));
@@ -94,14 +94,14 @@
 	return (NO);
 }
 
-#pragma mark - Copying
+// MARK: - Copying
 - (id)copyWithZone:(NSZone *)zone
 {
 	// Issues a new UUID - this is desired
 	return ([[self.class alloc] initWithScope:_scope location:_location name:[_name copy] isTemplate:_isTemplate searchTerm:[_searchTerm copy] userInfo:[_userInfo copy]]);
 }
 
-#pragma mark - Secure coding
+// MARK: - Secure coding
 + (BOOL)supportsSecureCoding
 {
 	return (YES);

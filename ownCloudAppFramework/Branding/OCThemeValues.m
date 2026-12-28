@@ -39,7 +39,7 @@
 
 @implementation OCThemeValues
 
-#pragma mark - Common
+// MARK: - Common
 @dynamic logo;
 @dynamic name;
 @dynamic slogan;
@@ -55,7 +55,7 @@
 	return (self);
 }
 
-#pragma mark - Retrieve theme values
+// MARK: - Retrieve theme values
 - (NSProgress *)retrieveThemeJSONWithCompletionHandler:(void(^)(NSError * _Nullable error))completionHandler
 {
 	OCHTTPRequest *request;
@@ -108,7 +108,7 @@
 	[resourceManager startRequest:iconResourceRequest];
 }
 
-#pragma mark - Common
+// MARK: - Common
 - (NSString *)logo
 {
 	return (OCTypedCast(_rawJSON[@"common"][@"logo"], NSString));

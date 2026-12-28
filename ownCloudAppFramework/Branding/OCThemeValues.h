@@ -30,7 +30,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface OCThemeValues : NSObject
 
-#pragma mark - Common
+// MARK: - Common
 @property(readonly,nullable,nonatomic) NSString *logo;
 @property(readonly,nullable,nonatomic) NSString *name;
 @property(readonly,nullable,nonatomic) NSString *slogan;

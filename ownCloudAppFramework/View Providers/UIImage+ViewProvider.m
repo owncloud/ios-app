@@ -28,7 +28,7 @@
 
 @implementation UIImage (ViewProvider)
 
-#pragma mark - View provider
+// MARK: - View provider
 - (void)provideViewForSize:(CGSize)size inContext:(OCViewProviderContext *)context completion:(void (^)(UIView * _Nullable))completionHandler
 {
 	if (((NSNumber *) context.attributes[OCViewProviderContextKeyUseCircular]).boolValue)

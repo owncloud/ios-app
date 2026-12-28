@@ -37,7 +37,7 @@ static OCLicenseQAProvider *sharedProvider = nil;
 	id<OCLicenseQAProviderDelegate> _delegate;
 }
 
-#pragma mark - Shared instance
+// MARK: - Shared instance
 + (void)setSharedProvider:(OCLicenseQAProvider *)provider
 {
 	sharedProvider = provider;
@@ -48,7 +48,7 @@ static OCLicenseQAProvider *sharedProvider = nil;
 	return (sharedProvider);
 }
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithUnlockedProductIdentifiers:(NSArray<OCLicenseProductIdentifier> *)unlockedProductIdentifiers delegate:(id<OCLicenseQAProviderDelegate>)delegate
 {
 	if ((self = [super initWithIdentifier:OCLicenseProviderIdentifierQA]) != nil)
@@ -64,7 +64,7 @@ static OCLicenseQAProvider *sharedProvider = nil;
 	return (self);
 }
 
-#pragma mark - Providing and updating entitlements
+// MARK: - Providing and updating entitlements
 - (void)startProvidingWithCompletionHandler:(OCLicenseProviderCompletionHandler)completionHandler
 {
 	[self updateEntitlements];
@@ -91,7 +91,7 @@ static OCLicenseQAProvider *sharedProvider = nil;
 	self.entitlements = (entitlements.count > 0) ? entitlements : nil;
 }
 
-#pragma mark - Unlock message
+// MARK: - Unlock message
 - (nullable OCLicenseProduct *)_unlockedProductForFeature:(OCLicenseFeatureIdentifier)featureIdentifier
 {
 	for (OCLicenseProductIdentifier productIdentifier in self.unlockedProductIdentifiers)
@@ -140,7 +140,7 @@ static OCLicenseQAProvider *sharedProvider = nil;
 	return (iapMessage);
 }
 
-#pragma mark -
+// MARK: -
 + (BOOL)isQAUnlockEnabled
 {
 	return ([OCAppIdentity.sharedAppIdentity.userDefaults boolForKey:@"qa.license-unlock-enabled"]);

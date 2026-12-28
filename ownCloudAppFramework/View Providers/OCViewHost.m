@@ -81,7 +81,7 @@
 	return (self);
 }
 
-#pragma mark - Resource requests
+// MARK: - Resource requests
 - (void)setRequest:(OCResourceRequest *)request
 {
 	_request.delegate = nil;
@@ -129,14 +129,14 @@
 	}
 }
 
-#pragma mark - View Provider Context
+// MARK: - View Provider Context
 - (void)setViewProviderContext:(OCViewProviderContext *)viewProviderContext
 {
 	_viewProviderContext = viewProviderContext;
 	[self updateView];
 }
 
-#pragma mark - Active view provider
+// MARK: - Active view provider
 - (void)setActiveViewProviderFromResource:(OCResource *)resource
 {
 	id<OCViewProvider> newViewProvider;
@@ -156,14 +156,14 @@
 	[self updateView];
 }
 
-#pragma mark - Fallback view
+// MARK: - Fallback view
 - (void)setFallbackView:(UIView *)fallbackView
 {
 	_fallbackView = fallbackView;
 	[self updateView];
 }
 
-#pragma mark - Update views
+// MARK: - Update views
 - (void)setHostedView:(UIView *)newView
 {
 	if (newView != _hostedView)

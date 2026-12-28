@@ -115,7 +115,7 @@
 	}
 }
 
-#pragma mark - Update/create VFS nodes
+// MARK: - Update/create VFS nodes
 - (void)updateVFS:(OCVFSCore *)vfsCore fromVault:(OCVault *)vault
 {
 	if ([vault.bookmark hasCapability:OCBookmarkCapabilityDrives])
@@ -165,7 +165,7 @@
 	}
 }
 
-#pragma mark -
+// MARK: -
 - (void)handleDriveListChangeNotification:(NSNotification *)notification
 {
 	OCVault *originatingVault;
@@ -176,7 +176,7 @@
 	}
 }
 
-#pragma mark - OCVFSCoreDelegate
+// MARK: - OCVFSCoreDelegate
 - (void)acquireCoreForBookmark:(OCBookmark *)bookmark completionHandler:(void(^)(NSError * _Nullable error, OCCore * _Nullable core))completionHandler
 {
 	[OCCoreManager.sharedCoreManager requestCoreForBookmark:bookmark setup:nil completionHandler:^(OCCore * _Nullable core, NSError * _Nullable error) {

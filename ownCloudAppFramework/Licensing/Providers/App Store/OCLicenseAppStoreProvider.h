@@ -57,14 +57,14 @@ typedef NS_ENUM(NSInteger, OCLicenseAppStoreProviderError)
 @property(nonatomic,readonly) BOOL purchasesAllowed;
 @property(nonatomic,readonly) BOOL isVolumePurchase;
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithItems:(NSArray<OCLicenseAppStoreItem *> *)items;
 
-#pragma mark - Refreshing products
+// MARK: - Refreshing products
 - (void)refreshProductsWithCompletionHandler:(OCLicenseAppStoreRefreshProductsCompletionHandler)completionHandler; //!< Re-requests the list of products from the App Store
 - (void)refreshProductsIfNeededWithCompletionHandler:(OCLicenseAppStoreRefreshProductsCompletionHandler)completionHandler; //!< Requests the list of products from the App Store if it hasn't already (or failed due to f.ex. a lack of connectivity)
 
-#pragma mark - Restoring IAPs
+// MARK: - Restoring IAPs
 - (void)restorePurchasesWithCompletionHandler:(OCLicenseAppStoreRestorePurchasesCompletionHandler)completionHandler; //!< Restores in-app purchases and calls the completion handler when done
 
 @end

@@ -36,22 +36,22 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(weak,nullable) OCLicenseManager *manager;
 
-#pragma mark - Metadata
+// MARK: - Metadata
 @property(strong,readonly) OCLicenseProductIdentifier identifier; //!< Identifier uniquely identifying the product
 
 @property(strong) NSString *localizedName; //!< Localized name of the product
 @property(nullable,strong) NSString *localizedDescription; //!< Localized description of the product
 
-#pragma mark - Feature set
+// MARK: - Feature set
 @property(nullable,strong,readonly) NSArray<OCLicenseFeatureIdentifier> *contents; //!< Array of feature identifiers of features contained in this product
 @property(nullable,strong,nonatomic) NSArray<OCLicenseFeature *> *features; //!< Array of features contained in this product
 
-#pragma mark - Access information
+// MARK: - Access information
 @property(nullable,strong,nonatomic) NSArray<OCLicenseEntitlement *> *entitlements; //!< Array of entitlements relevant to this product
 
 + (instancetype)productWithIdentifier:(OCLicenseProductIdentifier)identifier name:(NSString *)localizedName description:(nullable NSString *)localizedDescription contents:(NSArray<OCLicenseFeatureIdentifier> *)contents;
 
-#pragma mark - Tools
+// MARK: - Tools
 + (NSString *)stringForType:(OCLicenseType)type; //!< Convenience method for debugging purposes/logging - no user-facing strings
 
 @end

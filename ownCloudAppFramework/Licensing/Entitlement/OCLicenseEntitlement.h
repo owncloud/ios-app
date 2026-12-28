@@ -35,14 +35,14 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (instancetype)entitlementWithIdentifier:(nullable OCLicenseEntitlementIdentifier)identifier forProduct:(OCLicenseProductIdentifier)productIdentifier type:(OCLicenseType)type valid:(BOOL)valid expiryDate:(nullable NSDate *)expiryDate applicability:(nullable OCLicenseEntitlementEnvironmentApplicableRule)applicability;
 
-#pragma mark - Metadata
+// MARK: - Metadata
 @property(nullable,strong) OCLicenseEntitlementIdentifier identifier; //!< (optional) identifier uniquely identifying this license entitlement
 @property(weak) OCLicenseProvider *provider; //!< Provider from which this entitlement originated
 
-#pragma mark - Product info
+// MARK: - Product info
 @property(strong) OCLicenseProductIdentifier productIdentifier; //!< Identifiers of the product targeted by this entitlement
 
-#pragma mark - Payload
+// MARK: - Payload
 @property(assign) OCLicenseType type;
 
 @property(nonatomic,assign) BOOL valid; //!< If the entitlement is currently valid (i.e. has not expired)

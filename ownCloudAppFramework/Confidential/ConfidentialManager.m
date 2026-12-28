@@ -45,7 +45,7 @@
 	return (sharedInstance);
 }
 
-#pragma mark - Class settings
+// MARK: - Class settings
 
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
@@ -242,7 +242,7 @@
 	});
 }
 
-#pragma mark - Class settings source
+// MARK: - Class settings source
 - (OCClassSettingsSourceIdentifier)settingsSourceIdentifier
 {
 	return (OCClassSettingsSourceIdentifierConfidentialManager);

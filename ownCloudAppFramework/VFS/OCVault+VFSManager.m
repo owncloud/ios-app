@@ -30,7 +30,7 @@
 
 @implementation OCVault (VFSManager)
 
-#pragma mark - OCVaultVFSTranslation
+// MARK: - OCVaultVFSTranslation
 - (OCVFSNode *)vfsNodeForDriveID:(OCDriveID)driveID
 {
 	return ([self.vfs driveRootNodeForLocation:[[OCLocation alloc] initWithBookmarkUUID:self.bookmark.uuid driveID:driveID path:@"/"]]);
@@ -137,7 +137,7 @@
 	return (nil);
 }
 
-#pragma mark - OCVaultVFSProvider
+// MARK: - OCVaultVFSProvider
 - (OCVFSCore *)provideVFS
 {
 	return ([VFSManager.sharedManager vfsForVault:self]);

@@ -38,7 +38,7 @@
 #import "OCLicenseAppStoreReceiptInAppPurchase.h"
 #import "OCASN1.h"
 
-#pragma mark - Receipt parser
+// MARK: - Receipt parser
 @implementation OCLicenseAppStoreReceipt
 
 + (NSData *)appleRootCACertificateData

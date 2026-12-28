@@ -30,22 +30,22 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface DisplaySettings : NSObject <OCClassSettingsSupport, OCQueryFilter>
 
-#pragma mark - Singleton
+// MARK: - Singleton
 @property(class,strong,nonatomic,readonly) DisplaySettings *sharedDisplaySettings;
 
-#pragma mark - Show hidden files
+// MARK: - Show hidden files
 @property(assign,nonatomic) BOOL showHiddenFiles;
 
-#pragma mark - Folders first
+// MARK: - Folders first
 @property(assign,nonatomic) BOOL sortFoldersFirst;
 
-#pragma mark - Drag files
+// MARK: - Drag files
 @property(assign,nonatomic) BOOL preventDraggingFiles;
 
-#pragma mark - Query condition
+// MARK: - Query condition
 @property(nonatomic,readonly,nullable) OCQueryCondition *queryConditionForDisplaySettings;
 
-#pragma mark - Query updating
+// MARK: - Query updating
 - (void)updateQueryWithDisplaySettings:(OCQuery *)query;
 
 @end

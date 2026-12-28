@@ -27,7 +27,7 @@
 
 @implementation DisplaySettings
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (OCClassSettingsIdentifierDisplay);
@@ -73,7 +73,7 @@
 	});
 }
 
-#pragma mark - Singleton
+// MARK: - Singleton
 + (DisplaySettings *)sharedDisplaySettings
 {
 	static dispatch_once_t onceToken;
@@ -106,7 +106,7 @@
 	[OCIPNotificationCenter.sharedNotificationCenter removeObserver:self forName:OCIPCNotificationNameDisplaySettingsChanged];
 }
 
-#pragma mark - Change notifications
+// MARK: - Change notifications
 - (void)_handleDisplaySettingsChanged
 {
 	[self willChangeValueForKey:@"showHiddenFiles"];
@@ -130,7 +130,7 @@
 	[[NSNotificationCenter defaultCenter] postNotificationName:DisplaySettingsChanged object:self];
 }
 
-#pragma mark - Show hidden files
+// MARK: - Show hidden files
 - (BOOL)_showHiddenFilesValue
 {
 	NSNumber *showHiddenFilesNumber;
@@ -152,7 +152,7 @@
 	[self postChangeNotifications];
 }
 
-#pragma mark - Folders first
+// MARK: - Folders first
 - (BOOL)_sortFoldersFirst
 {
 	NSNumber *sortFoldersFirstNumber;
@@ -174,7 +174,7 @@
 	[self postChangeNotifications];
 }
 
-#pragma mark - Drag files
+// MARK: - Drag files
 - (BOOL)_preventDraggingFilesValue
 {
 	NSNumber *preventDraggingFilesNumber;
@@ -196,7 +196,7 @@
 	[self postChangeNotifications];
 }
 
-#pragma mark - Query updating
+// MARK: - Query updating
 - (void)updateQueryWithDisplaySettings:(OCQuery *)query
 {
 	id<OCQueryFilter> filter;
@@ -213,7 +213,7 @@
 	}
 }
 
-#pragma mark - Query condition
+// MARK: - Query condition
 - (OCQueryCondition *)queryConditionForDisplaySettings
 {
 	if (!_showHiddenFiles)
@@ -231,7 +231,7 @@
 	return ([OCQueryCondition where:OCItemPropertyNamePath isNotEqualTo:@"/"]);
 }
 
-#pragma mark - Query filter
+// MARK: - Query filter
 - (BOOL)query:(OCQuery *)query shouldIncludeItem:(OCItem *)item
 {
 	BOOL includeFile = YES;

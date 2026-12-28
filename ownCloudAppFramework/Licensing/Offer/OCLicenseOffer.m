@@ -42,13 +42,13 @@
 	return (offer);
 }
 
-#pragma mark - Product info
+// MARK: - Product info
 - (OCLicenseProduct *)product
 {
 	return ([self.provider.manager productWithIdentifier:self.productIdentifier]);
 }
 
-#pragma mark - Availability
+// MARK: - Availability
 - (BOOL)available
 {
 	if ((_fromDate!=nil) && ([_fromDate timeIntervalSinceNow] > 0))
@@ -115,7 +115,7 @@
 	return (_state);
 }
 
-#pragma mark - Price information
+// MARK: - Price information
 - (NSString *)localizedPriceTag
 {
 	if (_localizedPriceTag == nil)
@@ -144,7 +144,7 @@
 	return (_localizedPriceTag);
 }
 
-#pragma mark - Request offer / Make purchase
+// MARK: - Request offer / Make purchase
 - (void)commitWithOptions:(nullable OCLicenseOfferCommitOptions)options errorHandler:(nullable OCLicenseOfferCommitErrorHandler)errorHandler
 {
 	if (_commitHandler != nil)
@@ -153,7 +153,7 @@
 	}
 }
 
-#pragma mark - Description
+// MARK: - Description
 + (NSString *)stringForOfferState:(OCLicenseOfferState)offerState
 {
 	switch (offerState)

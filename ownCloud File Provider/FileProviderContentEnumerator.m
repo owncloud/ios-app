@@ -41,7 +41,7 @@
 
 @implementation FileProviderContentEnumerator
 
-#pragma mark - Queues
+// MARK: - Queues
 + (dispatch_queue_t)dispatchQueue
 {
 	static dispatch_once_t onceToken;
@@ -72,7 +72,7 @@
 	return (queue);
 }
 
-#pragma mark - Initialization
+// MARK: - Initialization
 - (instancetype)initWithVFSCore:(OCVFSCore *)vfsCore containerItemIdentifier:(OCVFSItemID)containerItemIdentifier;
 {
 	if ((self = [super init]) != nil)
@@ -91,7 +91,7 @@
 	return (self);
 }
 
-#pragma mark - Display settings change tracking
+// MARK: - Display settings change tracking
 - (void)_displaySettingsChanged:(NSNotification *)notification
 {
 	OCLogDebug(@"Received display settings update notification (enumerator for %@)", _containerItemIdentifier);
@@ -107,7 +107,7 @@
 	}
 }
 
-#pragma mark - FileProvider API
+// MARK: - FileProvider API
 - (void)enumerateItemsForObserver:(id<NSFileProviderEnumerationObserver>)observer startingAtPage:(NSFileProviderPage)page
 {
 	OCLogDebug(@"##### Enumerate ITEMS for observer: %@ fromPage: %@", observer, page);
@@ -226,7 +226,7 @@
 	self.content = nil;
 }
 
-#pragma mark - Content retrieval
+// MARK: - Content retrieval
 - (void)requestContentWithErrorHandler:(void(^)(NSError *))errorHandler contentConsumer:(void(^)(OCVFSContent *))contentConsumer observerQueuer:(BOOL(^)(dispatch_block_t completionHandler))observerQueuer
 {
 	__weak FileProviderContentEnumerator *weakSelf = self;
@@ -578,7 +578,7 @@
 //	}
 //}
 
-#pragma mark - Content distribution
+// MARK: - Content distribution
 - (BOOL)provideItemsToEnumerationObserver:(id<NSFileProviderEnumerationObserver>)enumerationObserver fromContent:(OCVFSContent *)content
 {
 	if (( (content.query.state == OCQueryStateContentsFromCache) ||
@@ -649,7 +649,7 @@
 	return (YES);
 }
 
-#pragma mark - OCQuery delegate
+// MARK: - OCQuery delegate
 - (void)_updateFromQuery:(OCQuery *)query
 {
 	if ( (query.state == OCQueryStateContentsFromCache) ||
@@ -750,7 +750,7 @@
 //	return (_measurement);
 //}
 
-#pragma mark - Log tags
+// MARK: - Log tags
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[ @"FPEnum" ]);

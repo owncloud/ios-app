@@ -85,14 +85,14 @@ typedef NSNumber* OCLicenseAppStoreLineItemID;
 
 @interface OCLicenseAppStoreReceipt : NSObject
 
-#pragma mark - Certificate and device identity data
+// MARK: - Certificate and device identity data
 @property(strong,nonatomic,readonly,class,nullable) NSData *appleRootCACertificateData;
 @property(strong,nonatomic,readonly,class,nullable) NSData *deviceIdentifierData;
 
-#pragma mark - Receipt data
+// MARK: - Receipt data
 @property(strong,readonly) NSData *receiptData;
 
-#pragma mark - Parsed receipt
+// MARK: - Parsed receipt
 @property(nullable,strong,readonly) NSDate *creationDate; //!< Date the receipt was created.
 @property(nullable,strong,readonly) NSDate *expirationDate; //!< Date the receipt expires.
 

@@ -52,14 +52,14 @@ typedef NS_ENUM(NSUInteger, OCLicenseOfferState)
 
 + (instancetype)offerWithIdentifier:(OCLicenseOfferIdentifier)identifier type:(OCLicenseType)type product:(OCLicenseProductIdentifier)productIdentifier;
 
-#pragma mark - Metadata
+// MARK: - Metadata
 @property(nullable,strong) OCLicenseOfferIdentifier identifier;
 @property(weak) OCLicenseProvider *provider;
 
-#pragma mark - Offer type
+// MARK: - Offer type
 @property(assign) OCLicenseType type;
 
-#pragma mark - Product info
+// MARK: - Product info
 @property(strong) OCLicenseProductIdentifier productIdentifier;
 @property(nullable,strong) OCLicenseOfferGroupIdentifier groupIdentifier;
 
@@ -68,17 +68,17 @@ typedef NS_ENUM(NSUInteger, OCLicenseOfferState)
 @property(nullable,strong) NSString *localizedTitle;
 @property(nullable,strong) NSString *localizedDescription;
 
-#pragma mark - State
+// MARK: - State
 @property(assign) OCLicenseOfferState state;
 
 - (OCLicenseOfferState)stateInEnvironment:(OCLicenseEnvironment *)environment; //!< Computes the state based on environment. The OCLicenseOfferStateRedundant and OCLicenseOfferStateExpired states can only occur as a result of this method, not as value for .state.
 
-#pragma mark - Availability
+// MARK: - Availability
 @property(nullable,strong) NSDate *fromDate;
 @property(nullable,strong) NSDate *untilDate;
 @property(assign,nonatomic) BOOL available;
 
-#pragma mark - Price information
+// MARK: - Price information
 @property(nullable,strong) NSDecimalNumber *price;
 @property(nullable,strong) NSLocale *priceLocale;
 
@@ -87,7 +87,7 @@ typedef NS_ENUM(NSUInteger, OCLicenseOfferState)
 @property(nonatomic,nullable,strong) OCLicenseDuration *trialDuration;
 @property(nonatomic,strong) OCLicenseDuration *subscriptionTermDuration;
 
-#pragma mark - Request offer / Make purchase
+// MARK: - Request offer / Make purchase
 @property(nullable,copy) OCLicenseOfferCommitHandler commitHandler; //!< Used as -commitWithOptions: implementation if provided
 - (void)commitWithOptions:(nullable OCLicenseOfferCommitOptions)options errorHandler:(nullable OCLicenseOfferCommitErrorHandler)errorHandler; //!< Commits to purchasing the offer, entering a purchase UI flow
 

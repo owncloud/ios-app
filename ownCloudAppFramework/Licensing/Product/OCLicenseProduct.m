@@ -61,7 +61,7 @@
 	}
 }
 
-#pragma mark - Tools
+// MARK: - Tools
 + (NSString *)stringForType:(OCLicenseType)type
 {
 	// Convenience method for debugging purposes/logging - no user-facing strings

@@ -27,7 +27,7 @@
 
 @implementation OCLicenseEMMProvider
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithUnlockedProductIdentifiers:(NSArray<OCLicenseProductIdentifier> *)unlockedProductIdentifiers
 {
 	if ((self = [super initWithIdentifier:OCLicenseProviderIdentifierEMM]) != nil)

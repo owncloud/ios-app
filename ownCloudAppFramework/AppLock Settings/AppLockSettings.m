@@ -51,7 +51,7 @@
 	return (self);
 }
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (OCClassSettingsIdentifierPasscode);
@@ -134,7 +134,7 @@
 	});
 }
 
-#pragma mark - Settings
+// MARK: - Settings
 - (BOOL)lockEnabled
 {
 	return ([_userDefaults boolForKey:@"applock-lock-enabled"]);

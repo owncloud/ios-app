@@ -28,7 +28,7 @@
 
 @implementation OCSearchSegment
 
-#pragma mark - Description
+// MARK: - Description
 - (NSString *)description
 {
 	return ([NSString stringWithFormat:@"<%@: %p%@%@ hasCursor: %d, cursorOffset: %ld, range: %@>", NSStringFromClass(self.class), self,

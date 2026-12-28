@@ -75,13 +75,13 @@
 	_offers = offers;
 }
 
-#pragma mark - Transaction access
+// MARK: - Transaction access
 - (void)retrieveTransactionsWithCompletionHandler:(void (^)(NSError * _Nullable, NSArray<OCLicenseTransaction *> * _Nullable))completionHandler
 {
 	completionHandler(nil, nil);
 }
 
-#pragma mark - Control
+// MARK: - Control
 - (void)startProvidingWithCompletionHandler:(OCLicenseProviderCompletionHandler)completionHandler
 {
 	completionHandler(self, nil);
@@ -92,13 +92,13 @@
 	completionHandler(self, nil);
 }
 
-#pragma mark - IAP Messages
+// MARK: - IAP Messages
 - (nullable NSString *)inAppPurchaseMessageForFeature:(OCLicenseFeatureIdentifier)featureIdentifier
 {
 	return (nil);
 }
 
-#pragma mark - Storage
+// MARK: - Storage
 - (NSData *)storedData
 {
 	if (self.storageURL != nil)

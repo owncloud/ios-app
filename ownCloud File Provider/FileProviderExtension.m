@@ -163,7 +163,7 @@
 	[super observeValueForKeyPath:keyPath ofObject:object change:change context:context];
 }
 
-#pragma mark - ItemIdentifier & URL lookup
+// MARK: - ItemIdentifier & URL lookup
 - (NSFileProviderItem)itemForIdentifier:(NSFileProviderItemIdentifier)identifier error:(NSError *__autoreleasing  _Nullable *)outError
 {
 	NSFileProviderItem item = nil;
@@ -534,7 +534,7 @@
 	//	}
 }
 
-#pragma mark - Actions
+// MARK: - Actions
 
 // ### Apple template comments: ###
 
@@ -919,7 +919,7 @@
 	}
 }
 
-#pragma mark - Incomplete/Compatibility actions
+// MARK: - Incomplete/Compatibility actions
 - (void)trashItemWithIdentifier:(NSFileProviderItemIdentifier)itemIdentifier completionHandler:(void (^)(NSFileProviderItem _Nullable, NSError * _Nullable))completionHandler
 {
 	NSError *error = nil;
@@ -953,7 +953,7 @@
 	}
 }
 
-#pragma mark - Unimplemented actions
+// MARK: - Unimplemented actions
 /*
 	"You must override all of the extension's methods (except the deprecated methods), even if your implementation is only an empty method."
 	- [Source: https://developer.apple.com/documentation/fileprovider/nsfileproviderextension?language=objc]
@@ -973,7 +973,7 @@
 	completionHandler(nil, [NSError errorWithDomain:NSCocoaErrorDomain code:NSFeatureUnsupportedError userInfo:@{}]);
 }
 
-#pragma mark - Enumeration
+// MARK: - Enumeration
 - (nullable id<NSFileProviderEnumerator>)enumeratorForContainerItemIdentifier:(NSFileProviderItemIdentifier)containerItemIdentifier error:(NSError **)error
 {
 	OCLogDebug(@"##### Enumerator request for %@", containerItemIdentifier);
@@ -1090,7 +1090,7 @@
 	*/
 }
 
-#pragma mark - Thumbnails
+// MARK: - Thumbnails
 - (NSProgress *)fetchThumbnailsForItemIdentifiers:(NSArray<NSFileProviderItemIdentifier> *)itemIdentifiers requestedSize:(CGSize)size perThumbnailCompletionHandler:(void (^)(NSFileProviderItemIdentifier _Nonnull, NSData * _Nullable, NSError * _Nullable))perThumbnailCompletionHandler completionHandler:(void (^)(NSError * _Nullable))completionHandler
 {
 	FileProviderExtensionThumbnailRequest *thumbnailRequest;
@@ -1124,7 +1124,7 @@
 	return (NSProgress.indeterminateProgress);
 }
 
-#pragma mark - Services
+// MARK: - Services
 - (NSArray<id<NSFileProviderServiceSource>> *)supportedServiceSourcesForItemIdentifier:(NSFileProviderItemIdentifier)itemIdentifier error:(NSError * _Nullable __autoreleasing *)error
 {
 	BOOL isSpecialItem = [itemIdentifier isEqual:self.bookmark.fpServicesURLComponentName];
@@ -1141,7 +1141,7 @@
 	return (nil);
 }
 
-#pragma mark - Core
+// MARK: - Core
 - (OCBookmark *)bookmark
 {
 	OCBookmark *bookmark = nil;
@@ -1362,7 +1362,7 @@
 	}
 }
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (OCClassSettingsIdentifierFileProvider);
@@ -1392,7 +1392,7 @@
 	return (((NSNumber *)[self classSettingForOCClassSettingsKey:OCClassSettingsKeyFileProviderSkipLocalErrorChecks]).boolValue);
 }
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"FP"]);

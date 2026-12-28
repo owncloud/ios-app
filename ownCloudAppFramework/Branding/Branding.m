@@ -291,7 +291,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(Branding)
 	return (nil);
 }
 
-#pragma mark - Class Settings
+// MARK: - Class Settings
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (OCClassSettingsIdentifierBranding);

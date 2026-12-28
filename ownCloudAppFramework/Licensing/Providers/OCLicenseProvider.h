@@ -42,25 +42,25 @@ typedef void(^OCLicenseProviderCompletionHandler)(OCLicenseProvider *provider, N
 
 - (instancetype)initWithIdentifier:(OCLicenseProviderIdentifier)identifier;
 
-#pragma mark - Metadata
+// MARK: - Metadata
 @property(strong) OCLicenseProviderIdentifier identifier; //!< Identifier uniquely identifying this license provider
 @property(strong,nullable) NSString *localizedName; //!< (optional) localized name of the license provider
 
-#pragma mark - Storage
+// MARK: - Storage
 @property(strong,nonatomic,nullable) NSURL *storageURL; //!< If .manager is not nil, URL pointing to a filesystem location where the provider can persist/cache its data.
 @property(strong,nonatomic,nullable) NSData *storedData; //!< Convenience wrapper that loads/saves data from/to .storageURL
 
-#pragma mark - Payload
+// MARK: - Payload
 @property(strong,nonatomic,nullable) NSArray <OCLicenseOffer *> *offers; //!< Offers made available by the provider. Updates to this property trigger updates in OCLicenseManager.
 @property(strong,nonatomic,nullable) NSArray <OCLicenseEntitlement *> *entitlements; //!< Entitlements found by the provider. Updates to this property trigger updates in OCLicenseManager.
 
-#pragma mark - Transaction access
+// MARK: - Transaction access
 - (void)retrieveTransactionsWithCompletionHandler:(void(^)(NSError * _Nullable error, NSArray <OCLicenseTransaction *> * _Nullable transactions))completionHandler; //!< Retrieve transactions
 
-#pragma mark - IAP Messages
+// MARK: - IAP Messages
 - (nullable NSString *)inAppPurchaseMessageForFeature:(nullable OCLicenseFeatureIdentifier)featureIdentifier; //!< (optional) Message to be shown above IAPs for the identified feature. (consolidated)
 
-#pragma mark - Control
+// MARK: - Control
 - (void)startProvidingWithCompletionHandler:(OCLicenseProviderCompletionHandler)completionHandler; //!< Called when the provider should start providing payloads
 - (void)stopProvidingWithCompletionHandler:(OCLicenseProviderCompletionHandler)completionHandler; //!< Called when the provider should stop providing payloads
 
