@@ -95,31 +95,6 @@
 	[NSNotificationCenter.defaultCenter postNotificationName:OCLicenseProviderInAppPurchaseMessageChangedNotification object:self];
 }
 
-- (nullable OCLicenseProduct *)_unlockedProductForFeature:(OCLicenseFeatureIdentifier)featureIdentifier
-{
-	for (OCLicenseProductIdentifier productIdentifier in self.unlockedProductIdentifiers)
-	{
-		OCLicenseProduct *product;
-
-		if ((product = [self.manager productWithIdentifier:productIdentifier]) != nil)
-		{
-			if (featureIdentifier != nil)
-			{
-				if ([product.contents containsObject:featureIdentifier])
-				{
-					return (product);
-				}
-			}
-			else
-			{
-				return (product);
-			}
-		}
-	}
-
-	return (nil);
-}
-
 - (NSString *)inAppPurchaseMessageForFeature:(OCLicenseFeatureIdentifier)featureIdentifier
 {
 	NSString *iapMessage = nil;
@@ -132,7 +107,7 @@
 		feature = [self.manager featureWithIdentifier:featureIdentifier];
 	}
 
-	if ((unlockedProduct = [self _unlockedProductForFeature:featureIdentifier]) != nil)
+	if ((unlockedProduct = [self.manager productWithFeatureIdentifier:featureIdentifier withinProductIdentifiers:self.unlockedProductIdentifiers]) != nil)
 	{
 		for (OCBookmark *bookmark in OCBookmarkManager.sharedBookmarkManager.bookmarks)
 		{

@@ -49,6 +49,7 @@ NS_ASSUME_NONNULL_BEGIN
 // MARK: - Feature/product resolution
 - (nullable OCLicenseProduct *)productWithIdentifier:(OCLicenseProductIdentifier)productIdentifier; //!< Returns the product for the passed identifier - or nil if none with that identifier was found.
 - (nullable OCLicenseFeature *)featureWithIdentifier:(OCLicenseFeatureIdentifier)featureIdentifier; //!< Returns the feature for the passed identifier - or nil if none with that identifier was found.
+- (nullable OCLicenseProduct *)productWithFeatureIdentifier:(OCLicenseFeatureIdentifier)featureIdentifier withinProductIdentifiers:(NSArray<OCLicenseProductIdentifier> *)productIdentifiers; //!< Returns the first product matching productIdentifiers and containing the feature identified by featureIdentifier
 
 - (nullable NSArray<OCLicenseOffer *> *)offersForFeature:(OCLicenseFeature *)feature; //!< Returns an array of offers for products containing that feature, sorted by price.
 - (nullable NSArray<OCLicenseOffer *> *)offersForProduct:(OCLicenseProduct *)product; //!< Returns an array of offers for the product, sorted by price.

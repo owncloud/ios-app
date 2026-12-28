@@ -102,6 +102,10 @@ public extension OCLicenseManager {
 		// Set up QA Provider
 		let qaProvider = OCLicenseQAProvider(unlockedProductIdentifiers: [.bundlePro], delegate: VendorServices.shared)
 		add(qaProvider)
+
+		// Set up Free Provider
+		let freeProvider = OCLicenseFreeProvider(unlockedProductIdentifiers: [.bundlePro])
+		add(freeProvider)
 	}
 }
 

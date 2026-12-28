@@ -76,6 +76,7 @@ FOUNDATION_EXPORT const unsigned char ownCloudAppVersionString[];
 #import <ownCloudApp/OCLicenseEMMProvider.h>
 
 #import <ownCloudApp/OCLicenseQAProvider.h>
+#import <ownCloudApp/OCLicenseFreeProvider.h>
 
 #import <ownCloudApp/OCLicenseEnvironment.h>
 #import <ownCloudApp/OCCore+LicenseEnvironment.h>

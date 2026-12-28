@@ -165,6 +165,31 @@
 	return (feature);
 }
 
+- (nullable OCLicenseProduct *)productWithFeatureIdentifier:(OCLicenseFeatureIdentifier)featureIdentifier withinProductIdentifiers:(NSArray<OCLicenseProductIdentifier> *)productIdentifiers
+{
+	for (OCLicenseProductIdentifier productIdentifier in productIdentifiers)
+	{
+		OCLicenseProduct *product;
+
+		if ((product = [self productWithIdentifier:productIdentifier]) != nil)
+		{
+			if (featureIdentifier != nil)
+			{
+				if ([product.contents containsObject:featureIdentifier])
+				{
+					return (product);
+				}
+			}
+			else
+			{
+				return (product);
+			}
+		}
+	}
+
+	return (nil);
+}
+
 - (nullable NSArray<OCLicenseOffer *> *)_orderedOffersFromOfferSet:(NSMutableSet<OCLicenseOffer *> *)offerSet
 {
 	return ([offerSet sortedArrayUsingDescriptors:@[

@@ -143,6 +143,9 @@
         }
       }
     },
+    "%@ unlocked for free." : {
+
+    },
     "%@ unlocked for QA." : {
       "localizations" : {
         "ca" : {
