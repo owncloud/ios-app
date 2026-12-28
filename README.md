@@ -1,73 +1,129 @@
-# [ownCloud](https://owncloud.org) iOS App
+# ownCloud iOS App
 
-## 📲 Download
+<!-- OSPO-managed README | Generated: 2026-04-16 | v2 -->
 
-Our iOS app is free for downloading available on the AppStore
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE) [![ownCloud OSPO](https://img.shields.io/badge/OSPO-ownCloud-blue)](https://kiteworks.com/opensource)
 
-<a href="https://apps.apple.com/app/id1359583808?itsct=apps_box_badge&amp;itscg=30200" style="display: inline-block; overflow: hidden; border-radius: 13px; width: 250px; height: 83px;"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1561593600" alt="Download on the App Store" style="border-radius: 13px; width: 250px; height: 83px;"></a>
+The official native iOS and iPadOS client for ownCloud, providing seamless file sync and sharing functionality, Files app integration, support for multiple windows, multiple accounts, drag-and-drop, sophisticated TLS certificate management and deep OS integration via extensions for cross-app collaboration.
 
-####  🌎 https://ownCloud.com
+## Highlights
+* built from the ground up for iOS and iPadOS with a native UIKit UI
+* written in Swift and Objective-C with maximum performance, memory efficiency, modularity, configurability, extensibility and security in mind
+* full support for iPadOS features like multiple, resizable windows, drag and drop, context menus and more
+* powerful search with support for scopes, filters, real-time updates, saved searches, search templates and offline capabilities
+* file lists supporting sorting and multiple different list and grid views
+* seamless integration with the iOS Files.app
+* powerful sharing and collaboration features
+* built-in viewers for many common file formats
+* built-in document scanner producing compressed PDFs, JPEGs and PNGs
+* built-in PDF markup feature
+* support for oCIS web apps
+* TLS certificate management - including rule-based user warnings and a certificate viewer with diff support
+* highly configurable, with strong MDM support
+* CSS-like themeing system with dark and light mode support
+* optional support for UI watermarking and screenshot protection
+* free on the App Store
+* localized in many languages
 
-| Account List                                                 | File List                                                    | File Actions                                                 | Preview Files                                                | Quick Access                                                 | Settings                                                     |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <img src="doc/images/en-US/iPhone 11 Pro Max-11_ios_accounts_list_demo.png" alt="Simulator Screen Shot - iPhone 11 Pro"> | <img src="doc/images/en-US/iPhone 11 Pro Max-20_ios_files_list_demo.png" alt="Simulator Screen Shot - iPhone 11 Pro"> | <img src="doc/images/en-US/iPhone 11 Pro Max-21_ios_files_actions_demo.png" alt="Simulator Screen Shot - iPhone 11 Pro"> | <img src="doc/images/en-US/iPhone 11 Pro Max-22_ios_files_preview_pdf_demo.png" alt="Simulator Screen Shot - iPhone 11 Pro"> | <img src="doc/images/en-US/iPhone 11 Pro Max-40_ios_quick_access_demo.png" alt="Simulator Screen Shot - iPhone 11 Pro"> | <img src="doc/images/en-US/iPhone 11 Pro Max-60_ios_settings_demo.png" alt="Simulator Screen Shot - iPhone 11 Pro"> |
+## Getting Started
 
-## 😍 Features
+Follow the steps below to build the iOS app from source.
 
-* 🦋 Using the current iOS frameworks
-* ⭐️ Exclusively built for iOS
-* 🛠 Written in Swift
-* 📂 Seamless integration with iOS files for improved collaboration
-* 🕹 Multi-select with drag and drop features for efficient file management
-* 👑 Using iPadOS features for pro users
-* ✅ Certificate management and password manager integration for boosting security
-* 🏳️‍🌈 Multiple UI themes with dark and light colors
-* 🚢 Free on the AppStore
-* 🇪🇺 Localised in many languages
-* 📱iOS 11+
-* 🧩 License: [GPLv3](https://github.com/owncloud/ios-app/LICENSE)
+### Prerequisites
 
-## 🛠 Build our App
+- Xcode (latest stable)
+- iOS 15.4+ deployment target
+- SwiftLint (optional)
 
-To build our App, please read our [SETUP.md](https://github.com/owncloud/ios-app/blob/master/SETUP.md)
+### Build &amp; Run
 
+To build this app in Xcode on your Mac and run it in the iOS Simulator:
+
+1. Clone this repository
+
+```bash
+# Clone with submodules (includes ios-sdk)
+git clone --recursive https://github.com/owncloud/ios-app.git
 ```
-$ read SETUP.md
+
+2. Open ownCloud.xcodeproj
+
+```bash
+cd ios-app
+open ownCloud.xcodeproj
 ```
 
-## 📖 Documentation & Help
+3. Wait for Xcode to resolve all SwiftPM dependencies
 
-The documentation for the app can be viewed here: [iOS Documentation](https://doc.owncloud.com/ios-app/)
+4. Hit Run (`Cmd` + `R`). An ownCloud demo server is available at [demo.owncloud.com](https://demo.owncloud.com).
 
-Support and help can be found here: [Docs & Guides](https://owncloud.com/docs-guides/)
+## Documentation
 
-## 🇪🇺 Translate
+- [iOS App Documentation](https://doc.owncloud.com/ios-app/)
+- [Docs & Guides](https://owncloud.com/docs-guides/)
 
-The App is translated in many languages. If your language is missing or if you want to improve a string, you are welcome!
-This can be done in [Transifex](https://www.transifex.com/signup/?join_project=owncloud).
+## Part of the ownCloud Mobile Ecosystem
 
+This is the native iOS client for [ownCloud](https://owncloud.com). It connects to both ownCloud Infinite Scale (oCIS) and ownCloud Server 10 instances.
 
-## 💡 Found a bug or have some ideas for improvement?
+Available as a free download on the [App Store](https://apps.apple.com/app/id1359583808).
 
-- 💬 Open a new issue on [Github](https://github.com/owncloud/ios-app/issues/new)
-- 🐥 Don't forget to follow us on [Twitter](https://twitter.com/owncloud) 
+## Community & Support
 
-## 📋 Start Contributing
+**[Star](https://github.com/owncloud/ios-app)** this repo and **Watch** for release notifications!
 
-Make sure you read [SETUP.md](https://github.com/owncloud/ios-app/blob/master/SETUP.md) when you start working on this project. Basically: Fork this repository and contribute back using pull requests to the master branch.
-Easy starting points are also reviewing [pull requests](https://github.com/owncloud/ios-app/pulls) and working on [good first issue](https://github.com/owncloud/ios-app/labels/good%20first%20issue).
+- [ownCloud Website](https://owncloud.com)
+- [Community Discussions](https://github.com/orgs/owncloud/discussions)
+- [Matrix Chat](https://app.element.io/#/room/#owncloud:matrix.org)
+- [Documentation](https://doc.owncloud.com)
+- [Enterprise Support](https://owncloud.com/contact-us/)
+- [OSPO Home](https://kiteworks.com/opensource)
 
-## ☁️ ownCloud Classic
+## Contributing
 
-[Learn](https://owncloud.org/news/how-to-set-up-an-owncloud-in-3-minutes/), how you can easily setup your own ownCloud server in 3 minutes or test our ownCloud iOS app with our demo server:
+We welcome contributions! Please read the [Contributing Guidelines](CONTRIBUTING.md)
+and our [Code of Conduct](CODE_OF_CONDUCT.md) before getting started.
 
-- [Download](https://apps.apple.com/app/id1359583808) our iOS App
-- Add account 
+### Workflow
 
-### Demo credentials
+- **Rebase Early, Rebase Often!** We use a rebase workflow. Always rebase on the target branch before submitting a PR.
+- **Dependabot**: Automated dependency updates are managed via Dependabot. Review and merge dependency PRs promptly.
+- **Signed Commits**: All commits **must** be PGP/GPG signed. See [GitHub's signing guide](https://docs.github.com/en/authentication/managing-commit-signature-verification).
+- **DCO Sign-off**: Every commit must carry a `Signed-off-by` line:
+  ```
+  git commit -s -S -m "your commit message"
+  ```
+- **GitHub Actions Policy**: Workflows may only use actions that are (a) owned by `owncloud`, (b) created by GitHub (`actions/*`), or (c) verified in the GitHub Marketplace.
 
-| Server URL | demo.owncloud.com |
-| ---------- | ----------------- |
-| User       | demo              |
-| Password   | demo              |
+## Translations
 
+Help translate this project on Transifex:
+**<https://explore.transifex.com/owncloud-org/owncloud-ios/>**
+
+Please submit translations via Transifex -- do not open pull requests for translation changes.
+
+## Security
+
+**Do not open a public GitHub issue for security vulnerabilities.**
+
+Report vulnerabilities at **<https://security.owncloud.com>** -- see [SECURITY.md](SECURITY.md).
+
+Bug bounty: [YesWeHack ownCloud Program](https://yeswehack.com/programs/owncloud-bug-bounty-program)
+
+## License
+
+This project is licensed under the [Apache-2.0](LICENSE).
+
+## About the ownCloud OSPO
+
+The [Kiteworks Open Source Program Office](https://kiteworks.com/opensource), operating under
+the [ownCloud](https://owncloud.com) brand, launched on May 5, 2026, to steward the open source
+ecosystem around ownCloud's products. The OSPO ensures transparent governance, license compliance,
+community health, and sustainable collaboration between the open source community and
+[Kiteworks](https://www.kiteworks.com), which acquired ownCloud in 2023.
+
+- **OSPO Home**: <https://kiteworks.com/opensource>
+- **GitHub**: <https://github.com/owncloud>
+- **ownCloud**: <https://owncloud.com>
+
+For questions about the OSPO or licensing, contact ospo@kiteworks.com.
