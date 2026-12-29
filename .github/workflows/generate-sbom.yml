@@ -1,86 +1,384 @@
 name: Generate/Update SBOM
-# This workflow is triggered on pushes to the repository.
 on:
   push:
     branches:
-    - master
+      - master
+      - feature/*
+      - fix/*
+      - license-change/*
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: "Regenerate SBOMs even without meaningful changes"
+        type: boolean
+        default: false
 
-# GITHUB_TOKEN only reads (cdxgen's license lookup); the PR is opened with
-# the SBOM App token.
 permissions:
   contents: read
+  pull-requests: read
+
+concurrency:
+  group: sbom-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
+    if: github.ref_type == 'branch'
     runs-on: macos-latest
     name: Generate/Update SBOM
+    env:
+      SBOM_BRANCH: chore/update-sbom/${{ github.ref_name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: "master"
           persist-credentials: false
           submodules: true
+
       - name: Xcode version
-        run: /usr/bin/xcodebuild -version
-      - name: Install cdxgen
-        run: brew install cdxgen
-      - name: Resolve packages for app
-        run: xcodebuild -resolvePackageDependencies -project ownCloud.xcodeproj
-      - name: Resolve packages for SDK
-        run: xcodebuild -resolvePackageDependencies -project ownCloudSDK.xcodeproj
-        working-directory: ./ios-sdk/
-      - name: Build SBOM
-        run: FETCH_LICENSE=true GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }} cdxgen -o ./sbom.json -t swift .
-      - name: Trim and format JSON
+        run: xcodebuild -version
+
+      - name: Install SBOM tools
+        run: brew install cdxgen licensee yq
+
+      - name: Resolve packages for app and SDK
+        run: |
+          xcodebuild -resolvePackageDependencies -project ownCloud.xcodeproj
+          xcodebuild -resolvePackageDependencies -project ios-sdk/ownCloudSDK.xcodeproj
+
+      - name: Build temporary SBOM
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          projectVersion() {
+            xcodebuild -project "$1" -target "$2" -configuration Release \
+              -showBuildSettings -json |
+              jq -er --arg target "$2" '
+                .[] | select(.target == $target)
+                | .buildSettings.MARKETING_VERSION
+                | select(type == "string" and length > 0)
+              '
+          }
+
+          detectLicense() {
+            licensee detect "$1" --json | jq -er '
+              [.licenses[].spdx_id]
+              | if length == 1 and (.[0] | type == "string" and length > 0
+                    and . != "NOASSERTION" and . != "NONE")
+                then .[0] else error("Expected one SPDX license") end
+            '
+          }
+
+          APP_VERSION=$(projectVersion ownCloud.xcodeproj ownCloud)
+          SDK_VERSION=$(projectVersion ios-sdk/ownCloudSDK.xcodeproj ownCloudSDK)
+          APP_LICENSE=$(detectLicense ./LICENSE)
+          SDK_LICENSE=$(detectLicense ./ios-sdk/LICENSE)
+          SDK_SHA=$(git -C ios-sdk rev-parse HEAD)
+          echo "ownCloud $APP_VERSION ($APP_LICENSE), ownCloudSDK $SDK_VERSION ($SDK_LICENSE)"
+
+          # Scan the app separately. The pinned SDK supplies its own curated graph.
+          FETCH_LICENSE=true cdxgen \
+            --no-include-formulation --no-install-deps --exclude 'ios-sdk/**' \
+            --author "ownCloud GmbH" \
+            --project-name ownCloud --project-version "$APP_VERSION" \
+            -o "$RUNNER_TEMP/sbom-raw.json" -t swift .
+
+          jq -e --slurpfile sdk ios-sdk/sbom.cdx.json \
+            --arg sha "$GITHUB_SHA" --arg license "$APP_LICENSE" \
+            --arg sdkSHA "$SDK_SHA" --arg sdkLicense "$SDK_LICENSE" \
+            --arg sdkVersion "$SDK_VERSION" \
+            --arg copyright "$(grep -m1 '^Copyright ' NOTICE)" \
+            --arg sdkCopyright "$(grep -m1 '^Copyright ' ios-sdk/NOTICE)" '
+              def project($repo; $revision; $id; $notice):
+                "https://github.com/owncloud/\($repo)/blob/\($revision)/LICENSE" as $url
+                | .purl = "pkg:github/owncloud/\($repo)@\($revision)"
+                | .supplier = {name: "ownCloud GmbH", url: ["https://owncloud.com/"]}
+                | .copyright = $notice
+                | .licenses = [{license: {id: $id, url: $url}}]
+                | .externalReferences = (
+                    [.externalReferences[]? | select(.type != "license")]
+                    + [{type: "license", url: $url}]
+                  );
+
+              .metadata.component |= project("ios-app"; $sha; $license; $copyright)
+              | .metadata.component.type = "application"
+              | .metadata.component["bom-ref"] as $root
+              | .components |= map(select(.["bom-ref"] != $root))
+              | .components += [
+                  $sdk[0].metadata.component
+                  | project("ios-sdk"; $sdkSHA; $sdkLicense; $sdkCopyright)
+                  | .type = "library" | .version = $sdkVersion | .["bom-ref"] = .purl
+                ]
+            ' "$RUNNER_TEMP/sbom-raw.json" > "$RUNNER_TEMP/sbom-projects.json"
+
+      - name: Complete SBOM metadata
         shell: bash
         run: |
-          trimAndFormatJSON() {
-            jq 'del(.serialNumber, .metadata.timestamp, .annotations[].timestamp, .annotations[].text, .components[].tags)' "$1" >"$1.tmp"
-            mv "$1.tmp" "$1"
+          # Use the same license expressions and attributions as the REUSE check.
+          yq -p=toml -o=json '.' REUSE.toml |
+            jq -e 'INDEX(.annotations[]; .path)' > "$RUNNER_TEMP/licenses.json"
+
+          # Group bundled Font Awesome icons by the release embedded in the SVG.
+          jq -n --slurpfile licenses "$RUNNER_TEMP/licenses.json" '
+            $licenses[0]["img/tvg-icons/**"] as $license
+            | [inputs | {location: input_filename,
+                         version: (.image | capture("Font Awesome Free (?<v>[0-9.]+)").v)}]
+            | group_by(.version)
+            | map(.[0].version as $version
+                | "pkg:github/fortawesome/font-awesome@\($version)" as $purl
+                | {
+                    type: "data", name: "Font Awesome Free Icons", version: $version,
+                    "bom-ref": $purl, purl: $purl,
+                    copyright: $license["SPDX-FileCopyrightText"],
+                    licenses: [{license: {id: $license["SPDX-License-Identifier"]}}],
+                    externalReferences: [{type: "license", url: "ownCloudAppShared/FontAwesome.LICENSE"}],
+                    evidence: {occurrences: map({location}) | sort_by(.location)}
+                  })
+          ' img/tvg-icons/*.tvg > "$RUNNER_TEMP/icons.json"
+
+          jq -e --slurpfile licenses "$RUNNER_TEMP/licenses.json" '
+            def bundledLicense($path; $supplier):
+              $licenses[0][$path] as $entry
+              | .supplier = {name: $supplier}
+              | .licenses = [{expression: $entry["SPDX-License-Identifier"]}]
+              | .copyright = ($entry["SPDX-FileCopyrightText"]
+                  | if type == "array" then join("\n") else . end)
+              | .externalReferences += [{type: "license", url: $path}];
+
+            .components |= map(
+              (.group + "/" + .name | ascii_downcase) as $repo
+              | if $repo == "github.com/johnxnguyen/down" then
+                  bundledLicense("ownCloudAppShared/Down.LICENSE"; "Rob Phillips")
+                elif $repo == "github.com/microsoft/plcrashreporter" then
+                  bundledLicense("ownCloud/Resources/PLCrashReporter.LICENSE"; "Microsoft Corporation")
+                elif $repo == "github.com/pocketsvg/pocketsvg" then
+                  bundledLicense("ownCloudAppShared/PocketSVG.LICENSE"; "PocketSVG")
+                elif $repo == "github.com/krzyzanowskim/openssl" then
+                  .copyright = "Copyright (c) 2024 OpenSSL."
+                  | .licenses = [{license: {
+                      id: "Apache-2.0",
+                      url: "https://github.com/krzyzanowskim/OpenSSL/blob/\(.version)/LICENSE.txt",
+                      acknowledgement: "concluded"
+                    }}]
+                else . end
+            )
+          ' "$RUNNER_TEMP/sbom-projects.json" > "$RUNNER_TEMP/sbom-app.json"
+
+      - name: Merge SDK components and dependencies
+        shell: bash
+        run: |
+          # Package.resolved includes transitive dependencies. Use Xcode's app
+          # project to identify the packages that should have a direct edge.
+          plutil -convert json -o - ownCloud.xcodeproj/project.pbxproj |
+            jq -e '[.objects[] | select(.isa == "XCRemoteSwiftPackageReference")
+                    | .repositoryURL | ltrimstr("https://") | rtrimstr(".git")
+                    | ascii_downcase] | unique' > "$RUNNER_TEMP/direct.json"
+
+          jq -e --slurpfile sdk ios-sdk/sbom.cdx.json \
+            --slurpfile direct "$RUNNER_TEMP/direct.json" \
+            --slurpfile icons "$RUNNER_TEMP/icons.json" '
+              def repo: (.group + "/" + .name) | ascii_downcase;
+
+              # Rebase paths from the SDK checkout and discard runner-local paths.
+              def inSDK:
+                del(.properties[]? | select(.name == "internal:SrcPath"))
+                | (.properties[]? | select(.name == "internal:SrcFile").value) |= ("ios-sdk/" + .)
+                | (.evidence.occurrences[]?.location) |= ("ios-sdk/" + .)
+                | (.externalReferences[]?.url | select(startswith("ownCloudSDK/"))) |= ("ios-sdk/" + .)
+                | if .name == "SHA3IUF" then .licenses[0].license.acknowledgement = "concluded" else . end;
+
+              .metadata.component["bom-ref"] as $root
+              | (.components[] | select(.purl // "" | startswith("pkg:github/owncloud/ios-sdk@"))
+                 | .["bom-ref"]) as $sdkRef
+              | INDEX(.components[] | select(.purl // "" | startswith("pkg:swift/")); repo) as $packages
+              | ($direct[0] - ($packages | keys)) as $missing
+              | if ($missing | length) > 0 then error("Missing Swift packages: \($missing)") else . end
+
+              # Both projects use OpenSSL. Remap shared SDK references to the
+              # versions actually resolved for the app, even if the SDK pin differs.
+              | [$sdk[0].components[] | select($packages[repo])] as $shared
+              | INDEX($shared[]; repo) as $sharedByRepo
+              | (reduce $shared[] as $c (
+                  {($sdk[0].metadata.component["bom-ref"]): $sdkRef};
+                  .[$c["bom-ref"]] = $packages[$c | repo]["bom-ref"]
+                )) as $refs
+              | .components |= map(
+                  $sharedByRepo[repo] as $source
+                  | if $source.supplier then .supplier = $source.supplier else . end
+                  | if $source.version == .version and $source.licenses and (.licenses | length) == 0
+                    then .licenses = $source.licenses else . end
+                )
+              | .components += [$sdk[0].components[] | select($packages[repo] == null) | inSDK]
+              | .components += $icons[0]
+
+              # Preserve nested SDK edges. Never attach SDK-only packages to the app.
+              | [$sdkRef, $icons[0][]["bom-ref"], ($direct[0][] | $packages[.]["bom-ref"])] as $appDeps
+              | ([.dependencies[]? | select(.ref != $root)]
+                 + [$sdk[0].dependencies[]
+                    | .ref |= ($refs[.] // .)
+                    | .dependsOn |= map($refs[.] // .)]
+                 + [{ref: $root, dependsOn: $appDeps}]
+                | group_by(.ref)
+                | map({ref: .[0].ref, dependsOn: ([.[].dependsOn[]?] | unique)})
+                | INDEX(.ref)) as $edges
+              | [$root, .components[]["bom-ref"]] as $all
+              | .dependencies = [$all[] | {ref: ., dependsOn: ($edges[.].dependsOn // [])}]
+
+              # Reject duplicate, dangling or unreachable components.
+              | ([$root] | until(
+                  (map($edges[.].dependsOn[]?) - .) == [];
+                  (. + map($edges[.].dependsOn[]?)) | unique
+                )) as $reachable
+              | if ($reachable | sort) != ($all | sort) or (($edges | keys) - $all) != []
+                then error("Inconsistent SBOM dependency graph") else . end
+            ' "$RUNNER_TEMP/sbom-app.json" > "$RUNNER_TEMP/sbom-tmp.cdx.json"
+
+      - name: Find origin and pending SBOM pull requests
+        id: prs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          origin=$(gh pr list --head "$GITHUB_REF_NAME" --json url,isCrossRepository \
+            --jq 'map(select(.isCrossRepository == false))[0].url // ""')
+          echo "origin=$origin" >> "$GITHUB_OUTPUT"
+
+          # Avoid updating an open PR just because the generator ran again.
+          pending=$(gh pr list --head "$SBOM_BRANCH" --base "$GITHUB_REF_NAME" \
+            --json headRefOid,files,isCrossRepository --jq '
+              .[] | select(.isCrossRepository == false)
+              | select([.files[].path] | contains(["sbom.cdx.json", "sbom.spdx3.json"]))
+              | .headRefOid')
+          if [[ -n "$pending" ]]; then
+            gh api "repos/{owner}/{repo}/contents/sbom.cdx.json?ref=$pending" \
+              -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/pending.cdx.json"
+          fi
+
+      - name: Compare and update SBOMs
+        id: compare-sbom
+        shell: bash
+        env:
+          FORCE_REFRESH: ${{ inputs.force_refresh || false }}
+        run: |
+          # Strip volatile metadata from comparison copies only. Ignore the
+          # app revision in its purl and license URLs, but keep the SDK pin.
+          stripForComparison() {
+            jq -eS '
+              del(.serialNumber, .metadata.timestamp, .metadata.tools,
+                  .annotations, .components[]?.tags, .citations)
+              | .metadata.component |= (
+                  .purl |= sub("@[0-9a-f]{40}$"; "@SOURCE_REVISION")
+                  | (.licenses[]?.license.url, .externalReferences[]?.url)
+                      |= if type == "string" then
+                           sub("/blob/[0-9a-f]{40}/"; "/blob/SOURCE_REVISION/")
+                         else . end
+                )
+              | .components |= sort_by(.["bom-ref"])
+              | .dependencies |= (map(
+                  .dependsOn |= sort
+                  | if .provides then .provides |= sort else . end
+                ) | sort_by(.ref))
+            ' "$1" > "$2"
           }
-          addSHA3IUFLicense() {
-            jq '.components[] |= 
-                (if .name == "SHA3IUF" 
-                 then . + {
-                   licenses: [{license: {id: "MIT", "url": "https://github.com/brainhub/SHA3IUF/blob/master/LICENSE"}}],
-                   externalReferences: ([.externalReferences[]?] + 
-                     [{type: "vcs", url: "https://github.com/brainhub/SHA3IUF.git"}]),
-                   type: "library",
-                   version: "fc8504750a5c2174a1874094dd05e6a0d8797753",
-                 } 
-                 else . end)' "$1" >"$1.tmp"
-            mv "$1.tmp" "$1"
-          }
-          addOpenSSLLicense() {
-            jq '
-              .components |= map(
-                if .group == "github.com/krzyzanowskim"
-                   and .name == "OpenSSL"
-                then
-                  .licenses = [{license: {id: "Apache-2.0", "url": "https://github.com/krzyzanowskim/OpenSSL/blob/\(.version)/LICENSE.txt"}}]
-                else . end)' "$1" > "$1.tmp"
-            mv "$1.tmp" "$1"
-          }
-          trimAndFormatJSON "sbom.json"
-          addSHA3IUFLicense "sbom.json"
-          addOpenSSLLicense "sbom.json"
+
+          CDX="$RUNNER_TEMP/sbom-tmp.cdx.json"
+          SPDX="$RUNNER_TEMP/sbom-tmp.spdx3.json"
+          stripForComparison "$CDX" "$RUNNER_TEMP/new.json"
+
+          if [[ "$FORCE_REFRESH" != "true" ]]; then
+            # Check both the current branch and any unmerged SBOM update.
+            for existing in sbom.cdx.json "$RUNNER_TEMP/pending.cdx.json"; do
+              [[ -f "$existing" ]] || continue
+              if [[ "$existing" == sbom.cdx.json && ! -f sbom.spdx3.json ]]; then
+                continue
+              fi
+              stripForComparison "$existing" "$RUNNER_TEMP/existing.json"
+              if diff -u "$RUNNER_TEMP/existing.json" "$RUNNER_TEMP/new.json"; then
+                echo "No meaningful changes compared with $existing."
+                echo "changed=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              else
+                # diff returns 1 for differences and >1 for errors.
+                status=$?
+                [[ "$status" == 1 ]] || exit "$status"
+              fi
+            done
+          fi
+
+          cdx-convert -i "$CDX" -o "$SPDX" --format spdx
+
+          # cdx-convert maps suppliers, authors and native license relationships.
+          # Supplement package metadata and verify the conversion before publishing.
+          jq -e --slurpfile cdx "$CDX" '
+            def bomRef:
+              first(.extension[]?.extension_cdxProperty[]?
+                | select(.extension_cdxPropName == "bomRef").extension_cdxPropValue);
+
+            $cdx[0] as $bom
+            | INDEX(($bom.metadata.component, $bom.components[]); .["bom-ref"]) as $components
+            | .["@graph"] |= map(
+                if .type == "SpdxDocument" then
+                  if .profileConformance | index("extension") then .
+                  else .profileConformance += ["extension"] end
+                elif .type == "software_Package" then
+                  $components[bomRef] as $component
+                  | .software_copyrightText = ($component.copyright // "NOASSERTION")
+                  | if $component.purl then .software_packageUrl = $component.purl else . end
+                else . end
+              )
+            | .["@graph"] as $graph
+            | INDEX($graph[] | select(.type == "software_Package"); bomRef) as $packages
+            | ($graph[] | select(.type == "SpdxDocument")) as $doc
+            | if ($components | keys) != ($packages | keys)
+                or $doc.rootElement != [$packages[$bom.metadata.component["bom-ref"]].spdxId]
+              then error("SPDX packages or root differ from CycloneDX") else . end
+
+            | [$bom.dependencies[] | .ref as $from | .dependsOn[]
+                | [$packages[$from].spdxId, $packages[.].spdxId]] as $expected
+            | [$graph[] | select(.relationshipType == "dependsOn")
+                | .from as $from | .to[] | [$from, .]] as $actual
+            | if ($expected | sort) != ($actual | sort)
+              then error("SPDX dependency graph differs from CycloneDX") else . end
+
+            | INDEX($graph[] | select(.type == "simplelicensing_LicenseExpression"); .spdxId) as $expressions
+            | [$graph[] | select(.relationshipType == "hasDeclaredLicense"
+                                 or .relationshipType == "hasConcludedLicense")
+                | .from as $from | .to[] | [$from, $expressions[.].simplelicensing_licenseExpression]
+              ] as $actualLicenses
+            | [$components[] | .["bom-ref"] as $ref
+                | (.licenses[0].expression // .licenses[0].license.id) as $id
+                | if (.licenses | length) != 1 or (["", null, "NONE", "NOASSERTION"] | index($id))
+                  then error("Review license for \($ref)") else [$packages[$ref].spdxId, $id] end
+              ] as $expectedLicenses
+            | if ($expectedLicenses | sort) != ($actualLicenses | sort)
+              then error("SPDX licenses differ from CycloneDX") else . end
+          ' "$SPDX" > "$RUNNER_TEMP/enriched.spdx3.json"
+
+          mv "$CDX" sbom.cdx.json
+          mv "$RUNNER_TEMP/enriched.spdx3.json" sbom.spdx3.json
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
       - name: Generate GitHub App token
+        if: steps.compare-sbom.outputs.changed == 'true'
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ secrets.SBOM_APP_ID }}
           private-key: ${{ secrets.SBOM_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
+
       - name: Create or update SBOM PR
+        if: steps.compare-sbom.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
-          add-paths: sbom.json
+          add-paths: sbom.cdx.json, sbom.spdx3.json
           token: ${{ steps.app-token.outputs.token }}
-          branch: chore/sbom-update
-          base: master
+          branch: ${{ env.SBOM_BRANCH }}
+          base: ${{ github.ref_name }}
           commit-message: "chore: update SBOM"
-          title: "chore: update sbom.json"
-          body: "Automated SBOM update. This pull request is updated on each push to `master` — merging it will close it and a fresh one will be opened on the next change."
+          title: "chore: update sbom.cdx.json, sbom.spdx3.json"
+          body: |
+            Automated CycloneDX and SPDX 3 update for `${{ github.ref_name }}`.
+            ${{ steps.prs.outputs.origin }}
           delete-branch: true
           sign-commits: true
