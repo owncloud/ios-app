@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2019, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -58,7 +65,7 @@ OCIPCNotificationName OCIPCNotificationNameLicenseAppStoreProviderDataChanged = 
 	return ([NSURL URLWithString:@"https://apps.apple.com/account/subscriptions"]);
 }
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithItems:(NSArray<OCLicenseAppStoreItem *> *)items
 {
 	if ((self = [super initWithIdentifier:OCLicenseProviderIdentifierAppStore]) != nil)
@@ -88,7 +95,7 @@ OCIPCNotificationName OCIPCNotificationNameLicenseAppStoreProviderDataChanged = 
 	[OCIPNotificationCenter.sharedNotificationCenter removeObserver:self forName:OCIPCNotificationNameLicenseAppStoreProviderDataChanged];
 }
 
-#pragma mark - Purchases allowed
+// MARK: - Purchases allowed
 - (BOOL)purchasesAllowed
 {
 	BOOL purchasesAllowed = SKPaymentQueue.canMakePayments;
@@ -113,7 +120,7 @@ OCIPCNotificationName OCIPCNotificationNameLicenseAppStoreProviderDataChanged = 
 	return (NO);
 }
 
-#pragma mark - Mapping
+// MARK: - Mapping
 - (nullable OCLicenseProductIdentifier)productIdentifierForAppStoreIdentifier:(OCLicenseAppStoreProductIdentifier)identifier
 {
 	return ([self itemForAppStoreIdentifier:identifier].productIdentifier);
@@ -137,7 +144,7 @@ OCIPCNotificationName OCIPCNotificationNameLicenseAppStoreProviderDataChanged = 
 	return (nil);
 }
 
-#pragma mark - Transaction access
+// MARK: - Transaction access
 - (void)retrieveTransactionsWithCompletionHandler:(void (^)(NSError * _Nullable, NSArray<OCLicenseTransaction *> * _Nullable))completionHandler
 {
 	OCTLogDebug(@[@"RetrieveTransactions"], @"Started retrieval..");
@@ -202,7 +209,7 @@ OCIPCNotificationName OCIPCNotificationNameLicenseAppStoreProviderDataChanged = 
 	return (transactions);
 }
 
-#pragma mark - Start providing
+// MARK: - Start providing
 - (void)startProvidingWithCompletionHandler:(OCLicenseProviderCompletionHandler)completionHandler
 {
 	OCTLogDebug(@[@"Start"], @"Start providing");
@@ -416,7 +423,7 @@ OCIPCNotificationName OCIPCNotificationNameLicenseAppStoreProviderDataChanged = 
 	}
 }
 
-#pragma mark - Entitlements & Offers
+// MARK: - Entitlements & Offers
 - (void)recomputeEntitlements
 {
 	OCLicenseAppStoreReceipt *receipt = _receipt;
@@ -580,7 +587,7 @@ OCIPCNotificationName OCIPCNotificationNameLicenseAppStoreProviderDataChanged = 
 	}
 }
 
-#pragma mark - Product request delegate
+// MARK: - Product request delegate
 - (void)refreshProductsWithCompletionHandler:(OCLicenseAppStoreRefreshProductsCompletionHandler)completionHandler
 {
 	NSMutableSet<OCLicenseAppStoreProductIdentifier> *appStoreIdentifiers = [NSMutableSet new];
@@ -701,7 +708,7 @@ OCIPCNotificationName OCIPCNotificationNameLicenseAppStoreProviderDataChanged = 
 	}
 }
 
-#pragma mark - Payment
+// MARK: - Payment
 - (void)requestPaymentFor:(SKProduct *)product
 {
 	SKPayment *payment;
@@ -714,7 +721,7 @@ OCIPCNotificationName OCIPCNotificationNameLicenseAppStoreProviderDataChanged = 
 	}
 }
 
-#pragma mark - Payment transaction observation
+// MARK: - Payment transaction observation
 // Sent when the transaction array has changed (additions or state changes).  Client should check state of transactions and finish as appropriate.
 - (void)paymentQueue:(SKPaymentQueue *)queue updatedTransactions:(NSArray<SKPaymentTransaction *> *)transactions
 {
@@ -846,7 +853,7 @@ OCIPCNotificationName OCIPCNotificationNameLicenseAppStoreProviderDataChanged = 
 	[self recomputeEntitlements];
 }
 
-#pragma mark - Restore IAPs
+// MARK: - Restore IAPs
 - (void)restorePurchasesWithCompletionHandler:(OCLicenseAppStoreRestorePurchasesCompletionHandler)completionHandler
 {
 	OCTLogDebug(@[@"RestorePurchases"], @"Restoring purchases…");

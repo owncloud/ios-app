@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2019, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -42,7 +49,7 @@
 	return (enterpriseAccounts);
 }
 
-#pragma mark - Init
+// MARK: - Init
 - (instancetype)initWithUnlockedProductIdentifiers:(NSArray<OCLicenseProductIdentifier> *)unlockedProductIdentifiers
 {
 	if ((self = [super initWithIdentifier:OCLicenseProviderIdentifierEnterprise]) != nil)
@@ -88,31 +95,6 @@
 	[NSNotificationCenter.defaultCenter postNotificationName:OCLicenseProviderInAppPurchaseMessageChangedNotification object:self];
 }
 
-- (nullable OCLicenseProduct *)_unlockedProductForFeature:(OCLicenseFeatureIdentifier)featureIdentifier
-{
-	for (OCLicenseProductIdentifier productIdentifier in self.unlockedProductIdentifiers)
-	{
-		OCLicenseProduct *product;
-
-		if ((product = [self.manager productWithIdentifier:productIdentifier]) != nil)
-		{
-			if (featureIdentifier != nil)
-			{
-				if ([product.contents containsObject:featureIdentifier])
-				{
-					return (product);
-				}
-			}
-			else
-			{
-				return (product);
-			}
-		}
-	}
-
-	return (nil);
-}
-
 - (NSString *)inAppPurchaseMessageForFeature:(OCLicenseFeatureIdentifier)featureIdentifier
 {
 	NSString *iapMessage = nil;
@@ -125,7 +107,7 @@
 		feature = [self.manager featureWithIdentifier:featureIdentifier];
 	}
 
-	if ((unlockedProduct = [self _unlockedProductForFeature:featureIdentifier]) != nil)
+	if ((unlockedProduct = [self.manager productWithFeatureIdentifier:featureIdentifier withinProductIdentifiers:self.unlockedProductIdentifiers]) != nil)
 	{
 		for (OCBookmark *bookmark in OCBookmarkManager.sharedBookmarkManager.bookmarks)
 		{

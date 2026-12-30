@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2022, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -34,7 +41,7 @@
 
 @implementation FileProviderContentEnumerator
 
-#pragma mark - Queues
+// MARK: - Queues
 + (dispatch_queue_t)dispatchQueue
 {
 	static dispatch_once_t onceToken;
@@ -65,7 +72,7 @@
 	return (queue);
 }
 
-#pragma mark - Initialization
+// MARK: - Initialization
 - (instancetype)initWithVFSCore:(OCVFSCore *)vfsCore containerItemIdentifier:(OCVFSItemID)containerItemIdentifier;
 {
 	if ((self = [super init]) != nil)
@@ -84,7 +91,7 @@
 	return (self);
 }
 
-#pragma mark - Display settings change tracking
+// MARK: - Display settings change tracking
 - (void)_displaySettingsChanged:(NSNotification *)notification
 {
 	OCLogDebug(@"Received display settings update notification (enumerator for %@)", _containerItemIdentifier);
@@ -100,7 +107,7 @@
 	}
 }
 
-#pragma mark - FileProvider API
+// MARK: - FileProvider API
 - (void)enumerateItemsForObserver:(id<NSFileProviderEnumerationObserver>)observer startingAtPage:(NSFileProviderPage)page
 {
 	OCLogDebug(@"##### Enumerate ITEMS for observer: %@ fromPage: %@", observer, page);
@@ -219,7 +226,7 @@
 	self.content = nil;
 }
 
-#pragma mark - Content retrieval
+// MARK: - Content retrieval
 - (void)requestContentWithErrorHandler:(void(^)(NSError *))errorHandler contentConsumer:(void(^)(OCVFSContent *))contentConsumer observerQueuer:(BOOL(^)(dispatch_block_t completionHandler))observerQueuer
 {
 	__weak FileProviderContentEnumerator *weakSelf = self;
@@ -571,7 +578,7 @@
 //	}
 //}
 
-#pragma mark - Content distribution
+// MARK: - Content distribution
 - (BOOL)provideItemsToEnumerationObserver:(id<NSFileProviderEnumerationObserver>)enumerationObserver fromContent:(OCVFSContent *)content
 {
 	if (( (content.query.state == OCQueryStateContentsFromCache) ||
@@ -642,7 +649,7 @@
 	return (YES);
 }
 
-#pragma mark - OCQuery delegate
+// MARK: - OCQuery delegate
 - (void)_updateFromQuery:(OCQuery *)query
 {
 	if ( (query.state == OCQueryStateContentsFromCache) ||
@@ -743,7 +750,7 @@
 //	return (_measurement);
 //}
 
-#pragma mark - Log tags
+// MARK: - Log tags
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[ @"FPEnum" ]);

@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2019, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -20,7 +27,7 @@
 
 @implementation DisplaySettings
 
-#pragma mark - Class settings
+// MARK: - Class settings
 + (OCClassSettingsIdentifier)classSettingsIdentifier
 {
 	return (OCClassSettingsIdentifierDisplay);
@@ -66,7 +73,7 @@
 	});
 }
 
-#pragma mark - Singleton
+// MARK: - Singleton
 + (DisplaySettings *)sharedDisplaySettings
 {
 	static dispatch_once_t onceToken;
@@ -99,7 +106,7 @@
 	[OCIPNotificationCenter.sharedNotificationCenter removeObserver:self forName:OCIPCNotificationNameDisplaySettingsChanged];
 }
 
-#pragma mark - Change notifications
+// MARK: - Change notifications
 - (void)_handleDisplaySettingsChanged
 {
 	[self willChangeValueForKey:@"showHiddenFiles"];
@@ -123,7 +130,7 @@
 	[[NSNotificationCenter defaultCenter] postNotificationName:DisplaySettingsChanged object:self];
 }
 
-#pragma mark - Show hidden files
+// MARK: - Show hidden files
 - (BOOL)_showHiddenFilesValue
 {
 	NSNumber *showHiddenFilesNumber;
@@ -145,7 +152,7 @@
 	[self postChangeNotifications];
 }
 
-#pragma mark - Folders first
+// MARK: - Folders first
 - (BOOL)_sortFoldersFirst
 {
 	NSNumber *sortFoldersFirstNumber;
@@ -167,7 +174,7 @@
 	[self postChangeNotifications];
 }
 
-#pragma mark - Drag files
+// MARK: - Drag files
 - (BOOL)_preventDraggingFilesValue
 {
 	NSNumber *preventDraggingFilesNumber;
@@ -189,7 +196,7 @@
 	[self postChangeNotifications];
 }
 
-#pragma mark - Query updating
+// MARK: - Query updating
 - (void)updateQueryWithDisplaySettings:(OCQuery *)query
 {
 	id<OCQueryFilter> filter;
@@ -206,7 +213,7 @@
 	}
 }
 
-#pragma mark - Query condition
+// MARK: - Query condition
 - (OCQueryCondition *)queryConditionForDisplaySettings
 {
 	if (!_showHiddenFiles)
@@ -224,7 +231,7 @@
 	return ([OCQueryCondition where:OCItemPropertyNamePath isNotEqualTo:@"/"]);
 }
 
-#pragma mark - Query filter
+// MARK: - Query filter
 - (BOOL)query:(OCQuery *)query shouldIncludeItem:(OCItem *)item
 {
 	BOOL includeFile = YES;

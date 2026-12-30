@@ -1,0 +1,604 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:11b807e5-02ac-4df8-9d7b-2c7d1925b542",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T19:12:30Z",
+    "tools": {
+      "components": [
+        {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.9.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.9.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.9.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "ownCloud GmbH"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "component": {
+      "group": "",
+      "name": "ownCloud",
+      "version": "13.0.0",
+      "type": "application",
+      "bom-ref": "pkg:application/ownCloud@13.0.0",
+      "purl": "pkg:github/owncloud/ios-app@d9873d59c0aa98ab4b340c5c8aefbcaae79bac0e",
+      "supplier": {
+        "name": "ownCloud GmbH",
+        "url": [
+          "https://owncloud.com/"
+        ]
+      },
+      "copyright": "Copyright 2026 ownCloud GmbH",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://github.com/owncloud/ios-app/blob/d9873d59c0aa98ab4b340c5c8aefbcaae79bac0e/LICENSE"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "https://github.com/owncloud/ios-app/blob/d9873d59c0aa98ab4b340c5c8aefbcaae79bac0e/LICENSE"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "cdx:bom:componentNamespaces",
+        "value": "github.com/johnxnguyen\\ngithub.com/krzyzanowskim\\ngithub.com/microsoft\\ngithub.com/pocketsvg"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+      },
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "swift"
+      }
+    ]
+  },
+  "components": [
+    {
+      "group": "github.com/johnxnguyen",
+      "name": "Down",
+      "version": "e754ab1c80920dd51a8e08290c912ac1c2ac8b58",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:swift/github.com/johnxnguyen/Down@e754ab1c80920dd51a8e08290c912ac1c2ac8b58",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/johnxnguyen/Down"
+        },
+        {
+          "type": "license",
+          "url": "ownCloudAppShared/Down.LICENSE"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:swift/github.com/johnxnguyen/Down@e754ab1c80920dd51a8e08290c912ac1c2ac8b58",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+              }
+            ],
+            "concludedValue": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+          }
+        ]
+      },
+      "supplier": {
+        "name": "Rob Phillips"
+      },
+      "copyright": "2016 Rob Phillips"
+    },
+    {
+      "group": "github.com/krzyzanowskim",
+      "name": "OpenSSL",
+      "version": "3.6.5000",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://github.com/krzyzanowskim/OpenSSL/blob/3.6.5000/LICENSE.txt",
+            "acknowledgement": "concluded"
+          }
+        }
+      ],
+      "purl": "pkg:swift/github.com/krzyzanowskim/OpenSSL@3.6.5000",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/krzyzanowskim/OpenSSL.git"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:swift/github.com/krzyzanowskim/OpenSSL@3.6.5000",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+              }
+            ],
+            "concludedValue": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+          }
+        ]
+      },
+      "tags": [
+        "security"
+      ],
+      "copyright": "Copyright (c) 2024 OpenSSL.",
+      "supplier": {
+        "name": "Marcin Krzyżanowski",
+        "url": [
+          "https://github.com/krzyzanowskim"
+        ]
+      }
+    },
+    {
+      "group": "github.com/microsoft",
+      "name": "plcrashreporter",
+      "version": "1.12.0",
+      "licenses": [
+        {
+          "expression": "MIT AND Apache-2.0"
+        }
+      ],
+      "purl": "pkg:swift/github.com/microsoft/plcrashreporter@1.12.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/microsoft/plcrashreporter.git"
+        },
+        {
+          "type": "license",
+          "url": "ownCloud/Resources/PLCrashReporter.LICENSE"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:swift/github.com/microsoft/plcrashreporter@1.12.0",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+              }
+            ],
+            "concludedValue": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+          }
+        ]
+      },
+      "supplier": {
+        "name": "Microsoft Corporation"
+      },
+      "copyright": "Microsoft Corporation\n2008 - 2014 Plausible Labs Cooperative, Inc.\n2008 Dave Benson"
+    },
+    {
+      "group": "github.com/pocketsvg",
+      "name": "PocketSVG",
+      "version": "2.7.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:swift/github.com/pocketsvg/PocketSVG@2.7.3",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/pocketsvg/PocketSVG.git"
+        },
+        {
+          "type": "license",
+          "url": "ownCloudAppShared/PocketSVG.LICENSE"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:swift/github.com/pocketsvg/PocketSVG@2.7.3",
+      "properties": [
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        },
+        {
+          "name": "internal:SrcFile",
+          "value": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+        }
+      ],
+      "evidence": {
+        "identity": [
+          {
+            "field": "purl",
+            "confidence": 1,
+            "methods": [
+              {
+                "technique": "manifest-analysis",
+                "confidence": 1,
+                "value": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+              }
+            ],
+            "concludedValue": "ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+          }
+        ]
+      },
+      "supplier": {
+        "name": "PocketSVG"
+      },
+      "copyright": "Ponderwell, Ariel Elkin, Fjölnir Ásgeirsson, and Contributors"
+    },
+    {
+      "group": "",
+      "name": "ownCloudSDK",
+      "version": "13.0",
+      "type": "library",
+      "bom-ref": "pkg:github/owncloud/ios-sdk@95b88005776e85c85ac1ac05ee95121003ab4cbb",
+      "purl": "pkg:github/owncloud/ios-sdk@95b88005776e85c85ac1ac05ee95121003ab4cbb",
+      "supplier": {
+        "name": "ownCloud GmbH",
+        "url": [
+          "https://owncloud.com/"
+        ]
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://github.com/owncloud/ios-sdk/blob/95b88005776e85c85ac1ac05ee95121003ab4cbb/LICENSE"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "https://github.com/owncloud/ios-sdk/blob/95b88005776e85c85ac1ac05ee95121003ab4cbb/LICENSE"
+        }
+      ],
+      "copyright": "Copyright 2026 ownCloud GmbH"
+    },
+    {
+      "group": "",
+      "name": "SHA3IUF",
+      "version": "fc8504750a5c2174a1874094dd05e6a0d8797753",
+      "type": "library",
+      "bom-ref": "SHA3IUF",
+      "properties": [
+        {
+          "name": "internal:SrcFile",
+          "value": "ios-sdk/ownCloudSDK/External/SHA3IUF/Package.swift"
+        }
+      ],
+      "tags": [
+        "cloud"
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "concluded",
+            "url": "https://github.com/brainhub/SHA3IUF/blob/fc8504750a5c2174a1874094dd05e6a0d8797753/LICENSE"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/brainhub/SHA3IUF.git"
+        }
+      ],
+      "purl": "pkg:github/brainhub/sha3iuf@fc8504750a5c2174a1874094dd05e6a0d8797753",
+      "copyright": "Copyright (c) 2020 brainhub",
+      "authors": [
+        {
+          "name": "brainhub"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ISRunLoopThread",
+      "version": "9fa9055b6ade900f1f21",
+      "purl": "pkg:github/felix-schwarz/ISRunLoopThread@9fa9055b6ade900f1f21",
+      "bom-ref": "pkg:github/felix-schwarz/ISRunLoopThread@9fa9055b6ade900f1f21",
+      "copyright": "Copyright (c) 2014 Felix Schwarz. IOSPIRIT GmbH.",
+      "authors": [
+        {
+          "name": "Felix Schwarz"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://gist.github.com/felix-schwarz/9fa9055b6ade900f1f21"
+        },
+        {
+          "type": "license",
+          "url": "ios-sdk/ownCloudSDK/External/ISRunLoopThread/ISRunLoopThread.LICENSE"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ios-sdk/ownCloudSDK/External/ISRunLoopThread"
+          }
+        ]
+      }
+    },
+    {
+      "type": "data",
+      "name": "Font Awesome Free Icons",
+      "version": "5.15.4",
+      "bom-ref": "pkg:github/fortawesome/font-awesome@5.15.4",
+      "purl": "pkg:github/fortawesome/font-awesome@5.15.4",
+      "copyright": "@fontawesome / Fonticons, Inc.",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "ownCloudAppShared/FontAwesome.LICENSE"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "img/tvg-icons/archive.tvg"
+          },
+          {
+            "location": "img/tvg-icons/audio.tvg"
+          },
+          {
+            "location": "img/tvg-icons/code.tvg"
+          },
+          {
+            "location": "img/tvg-icons/document.tvg"
+          },
+          {
+            "location": "img/tvg-icons/drawio.tvg"
+          },
+          {
+            "location": "img/tvg-icons/file.tvg"
+          },
+          {
+            "location": "img/tvg-icons/folder.tvg"
+          },
+          {
+            "location": "img/tvg-icons/form.tvg"
+          },
+          {
+            "location": "img/tvg-icons/ifc.tvg"
+          },
+          {
+            "location": "img/tvg-icons/image.tvg"
+          },
+          {
+            "location": "img/tvg-icons/ipynb.tvg"
+          },
+          {
+            "location": "img/tvg-icons/markdown.tvg"
+          },
+          {
+            "location": "img/tvg-icons/odg.tvg"
+          },
+          {
+            "location": "img/tvg-icons/pdf.tvg"
+          },
+          {
+            "location": "img/tvg-icons/presentation.tvg"
+          },
+          {
+            "location": "img/tvg-icons/spreadsheet.tvg"
+          },
+          {
+            "location": "img/tvg-icons/text.tvg"
+          },
+          {
+            "location": "img/tvg-icons/video.tvg"
+          },
+          {
+            "location": "img/tvg-icons/visio.tvg"
+          }
+        ]
+      }
+    },
+    {
+      "type": "data",
+      "name": "Font Awesome Free Icons",
+      "version": "6.5.1",
+      "bom-ref": "pkg:github/fortawesome/font-awesome@6.5.1",
+      "purl": "pkg:github/fortawesome/font-awesome@6.5.1",
+      "copyright": "@fontawesome / Fonticons, Inc.",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "license",
+          "url": "ownCloudAppShared/FontAwesome.LICENSE"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "img/tvg-icons/epub.tvg"
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:application/ownCloud@13.0.0",
+      "dependsOn": [
+        "pkg:github/fortawesome/font-awesome@5.15.4",
+        "pkg:github/fortawesome/font-awesome@6.5.1",
+        "pkg:github/owncloud/ios-sdk@95b88005776e85c85ac1ac05ee95121003ab4cbb",
+        "pkg:swift/github.com/johnxnguyen/Down@e754ab1c80920dd51a8e08290c912ac1c2ac8b58",
+        "pkg:swift/github.com/krzyzanowskim/OpenSSL@3.6.5000",
+        "pkg:swift/github.com/microsoft/plcrashreporter@1.12.0",
+        "pkg:swift/github.com/pocketsvg/PocketSVG@2.7.3"
+      ]
+    },
+    {
+      "ref": "pkg:swift/github.com/johnxnguyen/Down@e754ab1c80920dd51a8e08290c912ac1c2ac8b58",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/krzyzanowskim/OpenSSL@3.6.5000",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/microsoft/plcrashreporter@1.12.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/pocketsvg/PocketSVG@2.7.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:github/owncloud/ios-sdk@95b88005776e85c85ac1ac05ee95121003ab4cbb",
+      "dependsOn": [
+        "SHA3IUF",
+        "pkg:github/felix-schwarz/ISRunLoopThread@9fa9055b6ade900f1f21",
+        "pkg:swift/github.com/krzyzanowskim/OpenSSL@3.6.5000"
+      ]
+    },
+    {
+      "ref": "SHA3IUF",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:github/felix-schwarz/ISRunLoopThread@9fa9055b6ade900f1f21",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:github/fortawesome/font-awesome@5.15.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:github/fortawesome/font-awesome@6.5.1",
+      "dependsOn": []
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "metadata-annotations",
+      "subjects": [
+        "pkg:application/ownCloud@13.0.0"
+      ],
+      "annotator": {
+        "component": {
+          "group": "@cdxgen",
+          "name": "cdxgen",
+          "version": "13.9.0",
+          "purl": "pkg:npm/%40cdxgen/cdxgen@13.9.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cdxgen/cdxgen@13.9.0",
+          "publisher": "OWASP Foundation",
+          "authors": [
+            {
+              "name": "OWASP Foundation"
+            }
+          ]
+        }
+      },
+      "timestamp": "2026-12-30T19:12:30Z",
+      "text": "This Software Bill-of-Materials (SBOM) document was created on Wednesday, December 30, 2026 with cdxgen. The data was captured during the pre-build lifecycle phase without building the application. The document describes an application named 'ownCloud' with version '13.0.0'. The package type in this SBOM is swift with 4 purl namespaces described under components. The components were identified from the source files: ownCloud.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved."
+    }
+  ],
+  "citations": [
+    {
+      "expressions": [
+        "$.components"
+      ],
+      "attributedTo": "pkg:npm/@cdxgen/cdxgen@13.9.0",
+      "note": "Component inventory collected by cdxgen 13.9.0.",
+      "timestamp": "2026-12-30T19:12:30Z"
+    }
+  ]
+}

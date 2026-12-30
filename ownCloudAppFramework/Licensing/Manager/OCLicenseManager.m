@@ -7,12 +7,19 @@
 //
 
 /*
- * Copyright (C) 2019, ownCloud GmbH.
+ * Copyright (C) 2026, ownCloud GmbH.
  *
- * This code is covered by the GNU Public License Version 3.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * For distribution utilizing Apple mechanisms please see https://owncloud.org/contribute/iOS-license-exception/
- * You should have received a copy of this license along with this program. If not, see <http://www.gnu.org/licenses/gpl-3.0.en.html>.
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  *
  */
 
@@ -106,7 +113,7 @@
 	_providers = nil;
 }
 
-#pragma mark - Feature/product registration
+// MARK: - Feature/product registration
 - (void)registerFeature:(OCLicenseFeature *)feature
 {
 	@synchronized(self)
@@ -133,7 +140,7 @@
 	}
 }
 
-#pragma mark - Feature/product resolution
+// MARK: - Feature/product resolution
 - (nullable OCLicenseProduct *)productWithIdentifier:(OCLicenseProductIdentifier)productIdentifier
 {
 	OCLicenseProduct *product = nil;
@@ -156,6 +163,31 @@
 	}
 
 	return (feature);
+}
+
+- (nullable OCLicenseProduct *)productWithFeatureIdentifier:(OCLicenseFeatureIdentifier)featureIdentifier withinProductIdentifiers:(NSArray<OCLicenseProductIdentifier> *)productIdentifiers
+{
+	for (OCLicenseProductIdentifier productIdentifier in productIdentifiers)
+	{
+		OCLicenseProduct *product;
+
+		if ((product = [self productWithIdentifier:productIdentifier]) != nil)
+		{
+			if (featureIdentifier != nil)
+			{
+				if ([product.contents containsObject:featureIdentifier])
+				{
+					return (product);
+				}
+			}
+			else
+			{
+				return (product);
+			}
+		}
+	}
+
+	return (nil);
 }
 
 - (nullable NSArray<OCLicenseOffer *> *)_orderedOffersFromOfferSet:(NSMutableSet<OCLicenseOffer *> *)offerSet
@@ -223,7 +255,7 @@
 	return (features);
 }
 
-#pragma mark - Product/feature rewiring
+// MARK: - Product/feature rewiring
 - (void)setNeedsProductFeatureRewiring
 {
 	[self _setNeedsRun:&_needsProductFeatureRewiring async:^(OCLicenseManager *manager, dispatch_block_t completionHandler) {
@@ -276,7 +308,7 @@
 	completionHandler();
 }
 
-#pragma mark - Provider management
+// MARK: - Provider management
 - (void)addProvider:(OCLicenseProvider *)provider
 {
 	@synchronized(self)
@@ -339,7 +371,7 @@
 	return (result);
 }
 
-#pragma mark - Transactions
+// MARK: - Transactions
 - (void)retrieveAllTransactionsWithCompletionHandler:(void(^)(NSError *error, NSArray<NSArray<OCLicenseTransaction *> *> *transactionsByProvider))completionHandler
 {
 	dispatch_group_t retrieveGroup = dispatch_group_create();
@@ -373,7 +405,7 @@
 	});
 }
 
-#pragma mark - Observation
+// MARK: - Observation
 - (void)_addObserver:(OCLicenseObserver *)observer withOwner:(id)owner
 {
 	@synchronized(self)
@@ -605,7 +637,7 @@
 	observer.authorizationStatus = summaryAuthStatus;
 }
 
-#pragma mark - Change observation
+// MARK: - Change observation
 - (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context
 {
 	if (context == (__bridge void *)self)
@@ -620,7 +652,7 @@
 	}
 }
 
-#pragma mark - In App Purchase Message
+// MARK: - In App Purchase Message
 - (NSString *)inAppPurchaseMessageForFeature:(OCLicenseFeatureIdentifier)featureIdentifier
 {
 	NSMutableString *iapMessageSummary = nil;
@@ -650,7 +682,7 @@
 	return (iapMessageSummary);
 }
 
-#pragma mark - One-off status info
+// MARK: - One-off status info
 - (OCLicenseAuthorizationStatus)authorizationStatusForFeature:(OCLicenseFeatureIdentifier)featureIdentifier inEnvironment:(OCLicenseEnvironment *)environment
 {
 	OCLicenseAuthorizationStatus authStatus = OCLicenseAuthorizationStatusUnknown;
@@ -683,7 +715,7 @@
 	return (authStatus);
 }
 
-#pragma mark - Updates
+// MARK: - Updates
 - (void)setNeedsRebuildFromProviders
 {
 	[self _setNeedsRun:&_needsRebuildFromProviders async:^(OCLicenseManager *manager, dispatch_block_t completionHandler) {
@@ -799,7 +831,7 @@
 	}
 }
 
-#pragma mark - Update coalescation
+// MARK: - Update coalescation
 - (void)_setNeedsRun:(BOOL *)inOutNeedsRun async:(void(^)(OCLicenseManager *manager, dispatch_block_t completionHandler))block
 {
 	BOOL triggerRun = NO;
@@ -835,7 +867,7 @@
 	}
 }
 
-#pragma mark - Pending refresh tracking
+// MARK: - Pending refresh tracking
 - (void)performAfterCurrentlyPendingRefreshes:(dispatch_block_t)block
 {
 	OCLogDebug(@"Queuing block %@ for execution after completing pending refreshes…", block);
@@ -846,7 +878,7 @@
 	}];
 }
 
-#pragma mark - Log tagging
+// MARK: - Log tagging
 + (NSArray<OCLogTagName> *)logTags
 {
 	return (@[@"Licensing", @"Manager"]);
