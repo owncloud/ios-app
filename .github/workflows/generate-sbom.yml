@@ -38,7 +38,9 @@ jobs:
         run: xcodebuild -version
 
       - name: Install SBOM tools
-        run: brew install cdxgen licensee yq
+        run: |
+          brew install cdxgen licensee yq
+          brew list --versions cdxgen
 
       - name: Resolve packages for app and SDK
         run: |
@@ -304,57 +306,17 @@ jobs:
             done
           fi
 
-          cdx-convert -i "$CDX" -o "$SPDX" --format spdx
+          # Some converters also promote scanner evidence to declared licenses.
+          # Keep evidence in CycloneDX, but convert only the reviewed expressions.
+          jq -e 'del(.metadata.component.evidence.licenses, .components[].evidence.licenses)' \
+            "$CDX" > "$RUNNER_TEMP/convert.cdx.json"
+          cdx-convert -i "$RUNNER_TEMP/convert.cdx.json" -o "$SPDX" --format spdx
 
-          # cdx-convert maps suppliers, authors and native license relationships.
-          # Supplement package metadata and verify the conversion before publishing.
-          jq -e --slurpfile cdx "$CDX" '
-            def bomRef:
-              first(.extension[]?.extension_cdxProperty[]?
-                | select(.extension_cdxPropName == "bomRef").extension_cdxPropValue);
-
-            $cdx[0] as $bom
-            | INDEX(($bom.metadata.component, $bom.components[]); .["bom-ref"]) as $components
-            | .["@graph"] |= map(
-                if .type == "SpdxDocument" then
-                  if .profileConformance | index("extension") then .
-                  else .profileConformance += ["extension"] end
-                elif .type == "software_Package" then
-                  $components[bomRef] as $component
-                  | .software_copyrightText = ($component.copyright // "NOASSERTION")
-                  | if $component.purl then .software_packageUrl = $component.purl else . end
-                else . end
-              )
-            | .["@graph"] as $graph
-            | INDEX($graph[] | select(.type == "software_Package"); bomRef) as $packages
-            | ($graph[] | select(.type == "SpdxDocument")) as $doc
-            | if ($components | keys) != ($packages | keys)
-                or $doc.rootElement != [$packages[$bom.metadata.component["bom-ref"]].spdxId]
-              then error("SPDX packages or root differ from CycloneDX") else . end
-
-            | [$bom.dependencies[] | .ref as $from | .dependsOn[]
-                | [$packages[$from].spdxId, $packages[.].spdxId]] as $expected
-            | [$graph[] | select(.relationshipType == "dependsOn")
-                | .from as $from | .to[] | [$from, .]] as $actual
-            | if ($expected | sort) != ($actual | sort)
-              then error("SPDX dependency graph differs from CycloneDX") else . end
-
-            | INDEX($graph[] | select(.type == "simplelicensing_LicenseExpression"); .spdxId) as $expressions
-            | [$graph[] | select(.relationshipType == "hasDeclaredLicense"
-                                 or .relationshipType == "hasConcludedLicense")
-                | .from as $from | .to[] | [$from, $expressions[.].simplelicensing_licenseExpression]
-              ] as $actualLicenses
-            | [$components[] | .["bom-ref"] as $ref
-                | (.licenses[0].expression // .licenses[0].license.id) as $id
-                | if (.licenses | length) != 1 or (["", null, "NONE", "NOASSERTION"] | index($id))
-                  then error("Review license for \($ref)") else [$packages[$ref].spdxId, $id] end
-              ] as $expectedLicenses
-            | if ($expectedLicenses | sort) != ($actualLicenses | sort)
-              then error("SPDX licenses differ from CycloneDX") else . end
-          ' "$SPDX" > "$RUNNER_TEMP/enriched.spdx3.json"
+          # Enrich SPDX and verify it against CycloneDX before publishing the pair.
+          python3 ios-sdk/tools/generate-sbom/enrich-spdx3.py --cdx "$CDX" --spdx "$SPDX"
 
           mv "$CDX" sbom.cdx.json
-          mv "$RUNNER_TEMP/enriched.spdx3.json" sbom.spdx3.json
+          mv "$SPDX" sbom.spdx3.json
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Generate GitHub App token
